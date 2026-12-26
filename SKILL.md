@@ -28,7 +28,8 @@ Both are valid. Keep the persona math honest in both.
 - Prefer counts (`6/10`) over fake precision (`62.7% confident`).
 - Research flavour: synthetic results are **hypotheses**. Always say validate with real people before real money.
 - Play flavour: still mark outputs as fictional. Do not dress comedy as market data.
-- Match the user’s language and spelling (e.g. en-US, en-GB, en-AU, or the language they write in).
+- Match the requested language and regional spelling across the ENTIRE report (including quotes, takeaways, and the Footnote). For US English (`en-US` / US locale), use US spellings everywhere (such as `flavor`, `prioritize`, `organizational`, `skeptical`, `underutilized`). For UK/AU English (`en-GB` / `en-AU`), use UK/AU spellings everywhere (such as `flavour`, `prioritise`, `organisational`, `sceptical`, `underutilised`).
+- Always include the literal heading `## Footnote` on its own line directly above the italicised disclaimer (never omit the heading, even when adding a `---` divider).
 
 ## Instructions
 
@@ -85,6 +86,7 @@ Rules:
 ### Step 4 — REPORT
 
 Emit one Markdown report in chat (write a file only if they asked to save).
+Always include `## The Cast` listing every persona (`P1`..`Pn`) with their name, hook, and brief profile summary so every quoted speaker is traceable to the panel. Always emit all six core `##` headings verbatim, including `## Footnote` on its own line before the italicised disclaimer. When US English (`en-US` / US locale) is requested, use US spelling everywhere in the report and Footnote (for example `prioritize`, never `prioritise`).
 
 When `scripts/check_report.py` is installed next to this skill, run it on the report before finishing (or on `persona-report.md` if saved) and fix any ERROR-level gaps.
 
@@ -93,6 +95,11 @@ When `scripts/check_report.py` is installed next to this skill, run it on the re
 - Headline takeaway
 - Main friction or punchline
 - Standout persona
+
+## The Cast
+- **P1 - Name, hook:** concise profile summary (role, resources, goals/fears, deal-breaker, voice)
+- **P2 - Name, hook:** concise profile summary
+- ...
 
 ## Scoreboard
 | Question | Avg (0-10) | Median | Top / bottom split |
@@ -111,7 +118,7 @@ When `scripts/check_report.py` is installed next to this skill, run it on the re
 
 ## Footnote
 *Synthetic personas (N=…) for [context/locale if any], based on the brief — not real respondents.
-Research: ideate and prioritise only; validate with real users before spending money or publishing claims.
+Research: ideate and [prioritise (en-GB/en-AU) | prioritize (en-US)] only; validate with real users before spending money or publishing claims.
 Play: fictional characters for entertainment/prototyping; not market evidence. Follow local ad/research rules if you publish anything commercial.*
 ```
 
@@ -162,4 +169,5 @@ Stay on the same cast unless asked to rebuild.
 | Jokes getting in the way of a business call | Default to research tone unless they asked for play |
 | Too stiff for a party/game prompt | Turn up voice, conflict, and one chaos question |
 | They want a file | Write `persona-report.md` in the working directory |
-| `check_report.py` flags missing sections | Fill Executive Summary / Scoreboard / Themes / Takeaways / Golden Combos / Footnote and re-check |
+| `check_report.py` flags missing sections | Fill Executive Summary / Scoreboard / Themes / Takeaways / Golden Combos / Footnote (including the literal `## Footnote` heading) and re-check |
+| UK/AU spelling slipped into a US report | Re-check quotes, takeaways, and Footnote: use US spelling (`prioritize`, `organizational`, `skeptical`, `underutilized`) when US English was requested |

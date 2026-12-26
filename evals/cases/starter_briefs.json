@@ -1,0 +1,26 @@
+[
+  {
+    "id": "01_fitness_pricing_au",
+    "title": "Home workout app pricing (Research, AU English)",
+    "flavour": "research",
+    "locale": "AU",
+    "persona_count": 5,
+    "prompt": "Run persona with 5 everyday gym-goers in Australia (Research flavour, AU English). Offer: a simple home-workout planner app with no video classes. Question: Would you pay $19/month or $29/month for it? Give the full Markdown report only, with no introductory or concluding chatter."
+  },
+  {
+    "id": "02_calendar_features_us",
+    "title": "Team calendar app features (Research, US English)",
+    "flavour": "research",
+    "locale": "US",
+    "persona_count": 4,
+    "prompt": "Run persona with 4 US remote workers (Research flavour, market locale US). Compare two product ideas for a team calendar app: (1) automatic focus-time blocking, and (2) weekly workload summaries for managers. Give the full Markdown report only, with no introductory or concluding chatter."
+  },
+  {
+    "id": "03_camping_filter_play",
+    "title": "Portable water filter (Play flavour)",
+    "flavour": "play",
+    "locale": "global",
+    "persona_count": 3,
+    "prompt": "Run persona in Play flavour with 3 fictional sci-fi characters: a starship engineer, a cautious station commander, and a curious cargo pilot. Question: What would you think of a pocket-sized portable water filter for outdoor camping? Give the full Markdown report only, with no introductory or concluding chatter."
+  }
+]
