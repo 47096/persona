@@ -44,5 +44,5 @@ After Level 1 passed 3 of 3, Level 2 caught four real cross-section contradictio
 ## Level 3 Results (Multi-Run Consistency & Automated AI Judge Verification)
 
 - **Multi-run repeatability (`evals/results/level3_consistency.md`):** Across 9 fresh generated reports (3 runs x 3 briefs), **7 of 9** passed both Level 1 and Level 2 (`77.8%`; Level 1 `8 of 9` / `88.9%`, Level 2 `25 of 27` / `92.6%`). `03_camping_filter_play.md` passed **3 of 3** (`pass^3`), while two specific cross-run wording/count slips were caught in `01_fitness_pricing_au` (Run 1) and `02_calendar_features_us` (Run 3).
-- **Automated AI judge verification (`evals/calibration/ai_verdicts.json`):** Verified across 8 balanced generic reports (4 clean + 4 deliberately flawed), with 24 of 24 exact catches across all 3 rubrics.
-- **Human calibration status:** Explicitly skipped in favour of automated AI grading; `evals/calibration/human_labels.csv` is kept blank as an optional future check.
+- **Cross-model AI judge verification (`evals/results/level3_deepseek_vs_mimo.md`):** Independent blind review by DeepSeek matched MiMo (`mimo-v2.6-pro`) on **24 of 24 (100.0%)** checks across 8 balanced generic reports (`18 of 18` clean PASSes and `6 of 6` deliberate FAILs, `0` disagreements; saved in `evals/calibration/deepseek_labels.csv`).
+- **Human calibration status:** Manual human review was skipped in favour of automated AI grading; `evals/calibration/human_labels.csv` is kept blank as an optional future check.

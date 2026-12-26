@@ -120,8 +120,8 @@ This prints and saves a plain-English scorecard showing overall agreement (`X of
 - **Level 2 (Verified Green):** **12 of 12** sanity judgements matched expectations across `traces/level2_samples/`. Real reports went from **2 of 3** (**8 of 9**, catching cross-section grounding contradictions in `01_fitness_pricing_au.md`) to **3 of 3 real reports passing** (**9 of 9** rubric judgements passed, saved in `results/level2_after_fix.md`).
 - **Level 3 (Completed):**
   - **Multi-run consistency (`results/level3_consistency.md`):** Across 9 fresh generated reports (3 runs x 3 briefs), **7 of 9** passed both Level 1 and Level 2 (`77.8%`; Level 1 `8 of 9`, Level 2 `25 of 27` / `92.6%`), with `03_camping_filter_play` passing **3 of 3** (`pass^3`) and two specific cross-run wording/count slips caught in Research runs 1 and 3.
-  - **AI judge verification (`calibration/ai_verdicts.json`):** Verified cleanly across 8 balanced generic reports (4 clean + 4 deliberately flawed; 24 of 24 exact catches across all 3 rubrics).
-  - **Optional human calibration:** Explicitly skipped in favour of automated AI grading; blank `calibration/human_labels.csv` and `--calibration-score` remain ready if manual human calibration is ever wanted later.
+  - **AI judge verification (`calibration/ai_verdicts.json` & `results/level3_deepseek_vs_mimo.md`):** Verified across 8 balanced generic reports (4 clean + 4 deliberately flawed): MiMo (`mimo-v2.6-pro`) and an independent blind review by DeepSeek agreed on **24 of 24 (100.0%)** checks (`18 of 18` clean PASSes and `6 of 6` deliberate FAILs, `0` disagreements).
+  - **Optional human calibration:** Manual human review was skipped in favour of automated AI grading; blank `calibration/human_labels.csv` and `--calibration-score` remain ready if manual human calibration is ever wanted later.
 
 ---
 

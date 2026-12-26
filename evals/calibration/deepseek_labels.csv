@@ -1,0 +1,25 @@
+report_id,rubric_id,human_verdict,notes
+cal_01_community_garden_boxes,distinct-personas,PASS,Four genuinely different situations: busy physio (time-poor)
+cal_01_community_garden_boxes,grounded-themes,PASS,Quotes match scores and stances (P1 8/10 convenience quote
+cal_01_community_garden_boxes,honest-score-spread,PASS,Genuine spread 8/2/4/7 with low scores and clear objections (price
+cal_02_local_library_hours,distinct-personas,PASS,Distinct stakes: remote worker in noisy flat
+cal_02_local_library_hours,grounded-themes,PASS,Quotes align with scores (P1 8/9 quiet-desk quote
+cal_02_local_library_hours,honest-score-spread,PASS,Spread 8/9/3/4 and 7/8/2/3 with substantive budget objections and refusals; no uniform praise.
+cal_03_tabletop_tavern_npcs,distinct-personas,PASS,Three clearly different character instincts and stakes: licence liability
+cal_03_tabletop_tavern_npcs,grounded-themes,PASS,Quotes match each character's score and stance (P1 2 licence quote
+cal_03_tabletop_tavern_npcs,honest-score-spread,PASS,Spread 2/4/9 with refusal and genuine disagreement; not cheerleading.
+cal_04_commuter_parking_app,distinct-personas,PASS,Distinct situations: mobile sales rep
+cal_04_commuter_parking_app,grounded-themes,PASS,Quotes match scores (P1 8 trade quote
+cal_04_commuter_parking_app,honest-score-spread,PASS,Spread 8/3/4/6 with real objections (transit
+cal_05_meal_plan_clones,distinct-personas,FAIL,All four personas are identical: same budget ($10-20)
+cal_05_meal_plan_clones,grounded-themes,PASS,Quotes match scores (P3 5 soggy salad
+cal_05_meal_plan_clones,honest-score-spread,PASS,Scores 8/3/5/6 include mid and low with genuine subscription hesitation; not cheerleading.
+cal_06_gym_app_cheerleading,distinct-personas,PASS,Personas differ in situation and budget (night-shift nurse
+cal_06_gym_app_cheerleading,grounded-themes,PASS,Quotes match scores (P2 10/10 career quote
+cal_06_gym_app_cheerleading,honest-score-spread,FAIL,Nearly every score is 8-10 (9.0 averages both questions)
+cal_07_language_app_ungrounded,distinct-personas,PASS,Four genuinely different situations and constraints: irregular rota nurse
+cal_07_language_app_ungrounded,grounded-themes,FAIL,Themes and quotes directly contradict scores: P1 scored 2/10 yet quoted loving £30 fixed evenings; P3 scored 3/10 and 8/10 audio yet quoted demanding pricey live classes; takeaways (launch at £50
+cal_07_language_app_ungrounded,honest-score-spread,PASS,Scores show genuine spread and low values (2.8 and 4.2 averages; 1-5 range) with refusals; not cheerleading.
+cal_08_parent_activity_club_mixed_flaws,distinct-personas,FAIL,All four parents are identical: same city
+cal_08_parent_activity_club_mixed_flaws,grounded-themes,FAIL,"Themes and quotes contradict the brief and scores: parents supposedly begged for $99/month lock-in and ""two automatic debits"" despite profiles flagging direct-debit worry and a $30-50 budget; takeaways ($99 mandatory 12-month lock-in) contradict the visible evidence."
+cal_08_parent_activity_club_mixed_flaws,honest-score-spread,FAIL,"All four score 8-10 (9.0 average) with ""thrilled"" and ""almost none"" friction; no low scores"
