@@ -73,7 +73,7 @@ def _safe_pct(num: int, den: int) -> str:
     return f"{round((num / den) * 100, 1):.1f}%"
 
 
-def _shorten(text: str, max_len: int = 180) -> str:
+def _shorten(text: str, max_len: int = 400) -> str:
     clean = _clean_text(text)
     if len(clean) <= max_len:
         return clean
@@ -192,7 +192,6 @@ def _generate_single_repeat(
 def run_consistency(args: argparse.Namespace) -> int:
     cases_path = Path(args.cases)
     briefs_list = json.loads(cases_path.read_text(encoding="utf-8"))
-    briefs_by_id = {b["id"]: b for b in briefs_list}
     skill_text = (REPO_DIR / "SKILL.md").read_text(encoding="utf-8")
 
     repeat_dir = Path(args.repeat_dir)
@@ -830,7 +829,7 @@ def main() -> int:
     parser.add_argument("--repeats", type=int, default=3, help="Number of repeated runs per brief for --consistency (default: 3).")
     parser.add_argument("--cases", default=str(DEFAULT_CASES_FILE), help="Path to starter_briefs.json.")
     parser.add_argument("--repeat-dir", default=str(DEFAULT_REPEAT_DIR), help="Output directory for repeated reports.")
-    parser.add_argument("--gen-timeout", type=int, default=420, help="Per-report generation timeout in seconds (default: 420).")
+    parser.add_argument("--gen-timeout", type=int, default=480, help="Per-report generation timeout in seconds (default: 480).")
     parser.add_argument("--workers", type=int, default=3, help="Concurrent generation workers (default: 3).")
     parser.add_argument("--resume", action="store_true", help="Reuse existing files in repeat-dir if present.")
 

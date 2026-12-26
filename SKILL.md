@@ -26,11 +26,11 @@ Both are valid. Keep the persona math honest in both.
 - Personas must actually differ (role, stakes, budget/power, temperament). Cosmetic clones are a fail.
 - Allow mid scores, `unsure`, and dislike. Uniform 9/10 cheerleading is a fail.
 - Prefer counts (`6/10`) over fake precision (`62.7% confident`).
-- Research flavour: synthetic results are **hypotheses**. Always say validate with real people before real money.
-- Play flavour: still mark outputs as fictional. Do not dress comedy as market data.
+- Research flavour: synthetic results are **hypotheses**. Always say validate with real people before real money. In a Research report, the Footnote MUST include ONLY the Research disclaimer line and MUST NOT include any Play or fictional-characters disclaimer.
+- Play flavour: still mark outputs as fictional. Do not dress comedy as market data. In a Play report, the Footnote MUST include ONLY the Play disclaimer line and MUST NOT include any Research or validate-with-real-users disclaimer.
 - Match the requested language and regional spelling across the ENTIRE report (including quotes, takeaways, and the Footnote). For US English (`en-US` / US locale), use US spellings everywhere (such as `flavor`, `prioritize`, `organizational`, `skeptical`, `underutilized`). For UK/AU English (`en-GB` / `en-AU`), use UK/AU spellings everywhere (such as `flavour`, `prioritise`, `organisational`, `sceptical`, `underutilised`).
 - Always include the literal heading `## Footnote` on its own line directly above the italicised disclaimer (never omit the heading, even when adding a `---` divider).
-- Keep every count, threshold label, superlative, and paraphrase strictly grounded in the listed per-persona scores and answers. Never mislabel a score range (for example, never write "3 or below" when listing a score of 4), never miscount `X/N` across sections, never call someone the "highest" scorer unless they actually hold the highest displayed score, and never turn a conditional or hesitant answer into an immediate "no" or strong "yes".
+- Keep every count, threshold label, superlative, and paraphrase strictly grounded in the listed per-persona scores and answers across EVERY section (including Executive Summary, Scoreboard splits, Themes, Takeaways, Golden Combos, and Summary). Never mislabel a score range (for example, never write "3 or below" when listing a score of 4), never write vacuous or self-contradictory zero-baseline phrasing such as "0/5 scored above 0/10" when any listed persona scored 1 or higher (use a real threshold such as "0/5 scored above 5/10" or report the exact positive count instead), never claim someone scored "0/10 across the board" unless every displayed score for that persona is 0, never miscount `X/N` across sections (verify every persona `P1`..`Pn` item by item against their displayed scores), never call someone the "highest" scorer unless they actually hold the highest displayed score, and never attribute a position to a persona unless their own profile or answer actually states it.
 
 ## Instructions
 
@@ -87,7 +87,7 @@ Rules:
 ### Step 4 — REPORT
 
 Emit one Markdown report in chat (write a file only if they asked to save).
-Always include `## The Cast` listing every persona (`P1`..`Pn`) with their name, hook, and brief profile summary so every quoted speaker is traceable to the panel. Always emit all six core `##` headings verbatim, including `## Footnote` on its own line before the italicised disclaimer. When US English (`en-US` / US locale) is requested, use US spelling everywhere in the report and Footnote (for example `prioritize`, never `prioritise`).
+Always include `## The Cast` listing every persona (`P1`..`Pn`) with their name, hook, and brief profile summary so every quoted speaker is traceable to the panel. Always emit all six core `##` headings verbatim, including `## Footnote` on its own line before the italicised disclaimer. In `## Footnote`, emit ONLY ONE flavour line matching the brief (the Research line for Research reports, OR the Play line for Play reports; NEVER emit both lines). When US English (`en-US` / US locale) is requested, use US spelling everywhere in the report and Footnote (for example `prioritize`, never `prioritise`).
 
 When `scripts/check_report.py` is installed next to this skill, run it on the report before finishing (or on `persona-report.md` if saved) and fix any ERROR-level gaps.
 
@@ -118,15 +118,18 @@ When `scripts/check_report.py` is installed next to this skill, run it on the re
 - **Golden [X]**: best option/wording/structure across the cast, plus who disagreed
 
 ## Footnote
-*Synthetic personas (N=…) for [context/locale if any], based on the brief — not real respondents.
-Research: ideate and [prioritise (en-GB/en-AU) | prioritize (en-US)] only; validate with real users before spending money or publishing claims.
-Play: fictional characters for entertainment/prototyping; not market evidence. Follow local ad/research rules if you publish anything commercial.*
+*<Choose ONLY ONE flavour block below and remove the other completely:
+- Research report ONLY -> Synthetic personas (N=…) for [context/locale if any], based on the brief - not real respondents. Research: ideate and [prioritise (en-GB/en-AU) | prioritize (en-US)] only; validate with real users before spending money or publishing claims.
+- Play report ONLY -> Fictional characters (N=…) for [context/locale if any], based on the brief. Play: fictional characters for entertainment/prototyping; not market evidence. Follow local ad/research rules if you publish anything commercial.>*
 ```
 
-Before finishing, run a silent grounding and count check across every section (including Summary):
-- **Exact threshold labels:** every score range (for example `3 or below` or `6+`) must match the actual numbers listed next to it.
-- **Exact derived counts:** sum every `X/N` cited in Executive Summary, Scoreboard, Themes, Takeaways, Golden Combos, and Summary directly from the listed per-persona scores in the report.
-- **Exact superlatives and verbatim grounding:** name a persona the highest or lowest only if their displayed score is actually the highest or lowest, and ensure every theme, takeaway, and Golden Combo reflects what each persona truly said and scored rather than exaggerating or softening their answer.
+**Footnote mutual-exclusivity rule (mandatory):** Never include both the Research and Play lines in the same report. A Research report MUST NOT contain `"Play:"` or `"fictional characters for entertainment/prototyping"` in its Footnote. A Play report MUST NOT contain `"Research:"` or `"validate with real users before spending money"` in its Footnote.
+
+Before finishing, run a silent grounding, count, and flavour check across every section (including Executive Summary, Scoreboard splits, Themes, Takeaways, Golden Combos, and Summary):
+- **Exact threshold labels (checked item by item):** whenever citing a threshold count such as `X/N rated 3 or below` or `X/N scored 6+`, check every single persona (`P1`..`Pn`) against their displayed score one by one (for example, if `P4` scored `4`, do NOT write `4/4 rated 3 or below`). Never write vacuous or self-contradictory zero-baseline phrasing such as `0/5 scored above 0/10` (if any listed persona scored 1 or higher, `above 0/10` is false; write a real threshold like `0/5 scored above 5/10` or state the exact positive count).
+- **Exact derived counts and full-score claims:** compute every `X/N` count in Executive Summary, Scoreboard, Themes, Takeaways, Golden Combos, and Summary directly from the displayed per-persona scores. Only say a persona scored `0/10 across the board` (or `8+ across the board`) if EVERY displayed score for that persona actually satisfies that statement.
+- **Exact superlatives and verbatim grounding:** name a persona the highest or lowest only if their displayed score is actually the highest or lowest, never attribute an unstated belief to a persona in a takeaway or theme, and ensure every theme, takeaway, and Golden Combo reflects what each persona truly said and scored rather than exaggerating or softening their answer.
+- **Single-flavour Footnote:** verify `## Footnote` contains ONLY the Research disclaimer (for Research) OR ONLY the Play disclaimer (for Play), never both.
 
 ### Step 5 — SUMMARY
 
@@ -177,4 +180,5 @@ Stay on the same cast unless asked to rebuild.
 | They want a file | Write `persona-report.md` in the working directory |
 | `check_report.py` flags missing sections | Fill Executive Summary / Scoreboard / Themes / Takeaways / Golden Combos / Footnote (including the literal `## Footnote` heading) and re-check |
 | UK/AU spelling slipped into a US report | Re-check quotes, takeaways, and Footnote: use US spelling (`prioritize`, `organizational`, `skeptical`, `underutilized`) when US English was requested |
-| Summary, Themes, or Takeaways contradict the Scoreboard or quotes | Re-check exact score ranges, recompute every `X/N` count from the listed per-persona scores, verify who holds the highest score, and match each persona's actual answer |
+| Research and Play disclaimers both appeared in Footnote | Keep Research and Play Footnote lines strictly mutually exclusive: emit ONLY the Research line for Research reports and ONLY the Play line for Play reports |
+| Summary, Themes, or Takeaways contradict the Scoreboard or quotes | Check every persona `P1`..`Pn` item by item before writing any `X/N` threshold count, avoid `"0/N scored above 0/10"` phrasing, never claim `"0/10 across the board"` unless every score is `0`, verify who holds the highest score, and remove unsupported attributions |

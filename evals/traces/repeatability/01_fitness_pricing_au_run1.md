@@ -1,73 +1,38 @@
 ## Executive Summary
-- **Headline takeaway:** Only 1/5 (1/5) would pay $19/month for a simple home-workout planner with no video classes, and 0/5 (0/5) would pay $29/month — 4/5 reject both prices outright or insist on free/triaging options.
-- **Main friction:** At $19–$29/month in Australia, gym-goers compare a video-free planner against an actual gym membership ($12–$25/week) and free spreadsheet/notes apps; stripping out video classes while charging premium app pricing breaks perceived value.
-- **Standout persona:** P2 (Dave, the shift-worker dad) — loves the no-video, minimal design for early-morning garage sessions, yet still caps out at $8/month because his Anytime Fitness membership is already $16.95/week.
+- **Headline takeaway:** $19/month has narrow, conditional traction (avg 4.2/10; 2/5 scored 6 or above), while $29/month is rejected across the panel (avg 1.4/10; 0/5 scored above 4/10) — everyday Australian gym-goers welcome skipping video classes (avg 6.0/10) but struggle to justify a premium recurring fee for a plain planner alongside existing gym memberships and free tools.
+- **Main friction:** Charging $19–$29/month without video classes or live coaching clashes with existing gym spend and free alternatives — 4/5 scored 2 or below on paying $29/month, and 3/5 scored 4 or below on paying $19/month.
+- **Standout persona:** P4 Priya Subramanian (highest scorer on all three scales: 7/10 for $19/month, 4/10 for $29/month, and 8/10 for no-video appeal) shows the real wedge: experienced lifters value skipping video fluff, yet even she expects genuine progressive overload rather than a basic checklist at $19–$29/month.
 
 ## The Cast
-- **P1 - Priya, the budget-commuter lifter:** 29, office admin in Melbourne; tight discretionary cash after rent and commuting ($60/month fitness budget shared with a budget gym); wants 3 predictable full-body sessions around shift work; fears wasting money on unused subscriptions. Price-sensitive, practical. Voice: dry, blunt, numbers-first. Deal-breaker: paying more than a casual gym visit for a text-based planner.
-- **P2 - Dave, the shift-worker dad:** 41, FIFO-adjacent maintenance technician in Perth; steady income, very low spare time (under 25 minutes, 3–4 mornings a week); trains in his garage with dumbbells and a pull-up bar; hates video fluff and intrusive social feeds. Time-poor, low tolerance for clutter. Voice: plain, direct, understated. Deal-breaker: any app that needs constant tinkering or costs nearly as much as his gym.
-- **P3 - Mandy, the cautious returner:** 54, part-time school librarian in Adelaide; modest fixed income, post-knee-injury caution; attends a local aquatic/gym centre for low-impact structure; fears doing exercises with bad form without visual demos. Risk-averse, sceptical of online promises. Voice: warm, polite, hesitant. Deal-breaker: paying for a fitness plan without exercise form cues or physio-grade credibility.
-- **P4 - Josh, the spreadsheet loyalist:** 23, apprentice electrician in Brisbane; solid apprentice wage, high gym consistency (5 days/week at a 24/7 gym); already tracks progressive overload in a free phone notes app and a spreadsheet shared with mates. Sceptical of subscriptions, competitive on value. Voice: casual, cheeky, blunt. Deal-breaker: paying monthly for logic a free Google Sheet already handles.
-- **P5 - Tegan, the busy suburban mum:** 36, part-time account manager in Newcastle; comfortable dual income, almost zero free time; squeezes in two 30-minute home dumbbell sessions while the kids are at sport or asleep; values simple structure and zero fuss, already pays for a gym app bundle. Time-poor, convenience-first. Voice: brisk, friendly, no-nonsense. Deal-breaker: an app that doesn't adapt instantly when a session gets cut short to 15 minutes.
+- **P1 - Bec Gallagher, time-poor shift-working nurse:** 38, emergency department nurse and mum of two in Brisbane. Moderate household budget, minimal spare time, pays $13 a week for a 24/7 gym she struggles to reach on shifts plus basic garage kit (dumbbells, mat, kettlebell). Wants quick 20–30 minute home sessions around rotating shifts; fears paying for an app she abandons in a fortnight. Deal-breaker: no offline mode or bloated setup. Brisk, no-nonsense Australian voice.
+- **P2 - Liam Nguyen, price-sensitive uni lifter:** 23, university student and casual bartender in Adelaide training at a budget 24/7 gym for $12 a week. Tight cash budget, flexible evenings, basic home pull-up bar and dumbbells. Wants a clear lifting structure; hates wasting money when free spreadsheets and YouTube exist. Deal-breaker: paying double-digit monthly fees for a simple planner. Dry, sceptical voice.
+- **P3 - Dave Kowalski, risk-averse shed lifter:** 46, electrical estimator and weekend footy dad in western Sydney paying $25 a week for a local 24/7 gym plus owning a home squat rack and bench. Comfortable discretionary income, low patience for tech. Wants a reliable backup plan for missed gym mornings; fears abandoned apps, hidden lock-ins, or poor technique cues without videos. Deal-breaker: paying upfront without a real trial. Cautious, plain-spoken voice.
+- **P4 - Priya Subramanian, organised suburban all-rounder:** 34, project manager in Melbourne with a Goodlife gym membership, balancing two gym sessions and two home workouts a week. Healthy disposable income, tightly scheduled week, already logs lifts in a free tracker. Wants structured progression without long video intros; fears paying premium rates for a static list. Deal-breaker: no real progressive overload or equipment swaps at $29/month. Articulate, direct voice.
+- **P5 - Trev McAllister, stubborn anti-subscription regular:** 57, part-time warehouse supervisor in Perth with solid disposable income, a community gym pass, and a garage barbell and rower. Wants plain, no-fuss lifting plans; resents endless monthly direct debits. Deal-breaker: recurring fees for a static tool he would rather buy once. Blunt, old-school Australian voice.
 
 ## Scoreboard
 | Question | Avg (0-10) | Median | Top / bottom split |
 |----------|------------|--------|--------------------|
-| Willingness to pay $19/month for a simple home-workout planner (no videos) | 2.6 | 2 | High group: P5 (7) vs low group: P1 (1), P2 (2), P4 (0), P3 (3) |
-| Willingness to pay $29/month for a simple home-workout planner (no videos) | 0.6 | 0 | High group: P5 (3), P3 (0), P4 (0), P2 (0) vs low group: P1 (0), P2 (0), P4 (0) — only P5 above 0, at 3/10 |
+| Likelihood to pay $19/month | 4.2 | 4 | 2/5 scored 6+ (P4: 7, P1: 6) vs 2/5 scored 2 or below (P2: 2, P5: 2); P3 scored 4 |
+| Likelihood to pay $29/month | 1.4 | 1 | 0/5 scored above 4/10 (highest: P4: 4) vs 4/5 scored 2 or below (P1: 2, P3: 1, P2: 0, P5: 0) |
+| Appeal of simple planner with no video classes | 6.0 | 6 | 3/5 scored 6+ (P4: 8, P1: 7, P5: 6) vs 1/5 scored below 5 (P2: 4); P3 scored 5 |
 
-*Per-persona scores: Q1 ($19/mo): P1=1, P2=2, P3=3, P4=0, P5=7 (sum=13, avg=2.6, sorted 0,1,2,3,7, median=2). Q2 ($29/mo): P1=0, P2=0, P3=0, P4=0, P5=3 (sum=3, avg=0.6, sorted 0,0,0,0,3, median=0).*
-
-## Per-Persona Interviews
-- **P1 - Priya, the budget-commuter lifter:**
-  - **WTP $19/month (1/10):** Nineteen bucks a month is almost fifty bucks more than I pay per week at my budget gym; paying that for a planner without videos makes zero sense.
-  - **WTP $29/month (0/10):** Twenty-nine dollars is more than my weekly gym direct debit, so I'd delete it the second I saw the paywall.
-  - **Open answer:** I'd maybe toss $4 or $5 once for a clean template, or use a free tier, because at $19/month I can literally go to a real gym with real equipment and trainers.
-- **P2 - Dave, the shift-worker dad:**
-  - **WTP $19/month (2/10):** I like that there's no video fluff, but nineteen dollars a month is more than I spend on Anytime Fitness each week — for a simple planner, that's steep.
-  - **WTP $29/month (0/10):** No chance. Twenty-nine bucks a month for a workout log is taking the piss when a whiteboard on the shed wall is free.
-  - **Open answer:** If it was five or eight dollars a month and auto-progressed my weights from last session in ten seconds flat, I'd think about it, but $19 is already pushing it.
-- **P3 - Mandy, the cautious returner:**
-  - **WTP $19/month (3/10):** Nineteen dollars feels expensive for something without videos, especially since I'm nervous about checking my knee-friendly form on new moves.
-  - **WTP $29/month (0/10):** Definitely not at twenty-nine; I'd rather put that toward two physiotherapy sessions a year or my centre membership.
-  - **Open answer:** Without at least simple pictures or clear safety cues, I'm honestly unsure I'd pay a monthly subscription at all — maybe a small one-off fee if a physio recommended it, otherwise I'll stick to my printed sheet from the physio.
-- **P4 - Josh, the spreadsheet loyalist:**
-  - **WTP $19/month (0/10):** Zero. Nineteen bucks a month for a planner with no videos when Boostcamp, Hevy, and a free Google Sheet already do tracking? Hard pass.
-  - **WTP $29/month (0/10):** Not in a million years. Twenty-nine bucks is half a tub of protein or a cheap gym week, not a text list of squats and presses.
-  - **Open answer:** The no-video part actually suits me because I hate bloated social feeds, so I like the minimal pitch, but I still wouldn't pay more than $5/month — or a $30 lifetime unlock — because simple progression tables are trivial to build.
-- **P5 - Tegan, the busy suburban mum:**
-  - **WTP $19/month (7/10):** I'd actually consider $19 a month if it genuinely plans my week around school pick-up and adjusts in seconds when I only have fifteen minutes — saving mental load is worth something.
-  - **WTP $29/month (3/10):** Twenty-nine is getting too close to a full gym membership or a streaming service I use every day; for a planner without video classes, I'd hesitate and probably cancel after a month or two.
-  - **Open answer:** Give me a proper two-week trial and smart session reshuffling at $10–$14/month, and I'm in; at $19 I'm still considering it, but at $29 I'm out unless there's way more personalisation.
+*Per-persona scores (Q1 $19/month | Q2 $29/month | Q3 No-video appeal): P1 Bec 6, 2, 7 · P2 Liam 2, 0, 4 · P3 Dave 4, 1, 5 · P4 Priya 7, 4, 8 · P5 Trev 2, 0, 6.*
 
 ## Themes
-- **Gym-membership price anchor** — Australian everyday gym-goers benchmark monthly fitness software directly against local gym pricing ($12–$25/week) -> *"Nineteen bucks a month is almost fifty bucks more than I pay per week at my budget gym" (P1, the budget-commuter lifter)*
-- **No videos cuts both ways** — Experienced home lifters like P2 and P4 welcome the lack of video fluff, whereas cautious returner P3 sees missing visual cues as a safety gap -> *"I like that there's no video fluff, but nineteen dollars a month is more than I spend on Anytime Fitness each week" (P2, the shift-worker dad)*
-- **Free substitutes set a brutal floor** — Notes apps, spreadsheets, and free lifting trackers make a "simple planner" feel hard to justify at subscription pricing -> *"The no-video part actually suits me because I hate bloated social feeds, so I like the minimal pitch, but I still wouldn't pay more than $5/month" (P4, the spreadsheet loyalist)*
+- **"No video classes" is a selling point — until the price outstrips a plain planner** — 4/5 rated the no-video planner's appeal 5 or above (P4: 8, P1: 7, P5: 6, P3: 5), because regular gym-goers already know basic lifts and want to skip long video intros. Yet leaving out video classes makes $29/month feel hard to defend, with 4/5 scoring 2 or below and even the highest scorer (P4, 4/10) saying $29 belongs to human coaching -> *"I actually love 'no video classes' — I hate standing around waiting for someone to stretch for five minutes. But $29 a month has to think for me, not just display three sets of ten." (P4, organised suburban all-rounder)*
+- **Existing gym spend and free tools squeeze both price points** — All 5 already pay for gym memberships and/or home gear (from P2's $12 a week gym to P3's $25 a week pass and squat rack), so a home planner competes directly with what they already own and free apps. That split $19/month sharply — 2/5 scored 6 or above (P4: 7, P1: 6), 2/5 scored 2 (P2, P5), and P3 sat at 4 — while 4/5 scored 2 or below on $29/month -> *"I pay twelve bucks a week for a real gym with racks and air-con. Paying $19 or $29 a month for a home workout planner without videos when free apps and spreadsheets exist is cooked." (P2, price-sensitive uni lifter)*
+- **Trust, workflow fit, and billing format matter as much as the dollar figure** — Even among people who liked the concept, willingness to pay monthly ran into practical blockers: P1 (6/10 at $19/month) needs offline 25-minute sessions around shifts, P3 (4/10 at $19/month) will not pay blind without a trial or clear form cues, and P5 (6/10 appeal, yet 2/10 at $19/month) refuses recurring direct debits and wants a one-off price -> *"I've been stung by apps that vanish after six months. If there's no video showing the lift, how do I know it's not some dodgy AI routine?" (P3, risk-averse shed lifter)*
 
 ## Takeaways
-1. **Drop $29/month entirely** — 0/5 scored above 0/10 (P1=0, P2=0, P3=0, P4=0, P5=3) for $29/month. Next step: scrap $29/month for a video-free planner unless you add coaching, adaptive check-ins, or injury-aware personalisation.
-2. **Reprice far below $19/month (or test one-off / freemium)** — Only 1/5 (P5 at 7/10) scored above 3/10 at $19/month, while 4/5 scored 0–3 (P1=1, P2=2, P3=3, P4=0). Next step: test $5–$10/month or a $30–$49 one-off pass, and use a free tier to win spreadsheet and notes-app holdouts.
-3. **Make "no videos" mean "fast, low-friction planning" without losing safety cues** — 2/5 (P2, P4) explicitly praised the no-video angle, whereas P3 hesitated because of missing form guidance, and P5 valued schedule-shuffling. Next step: position around speed, auto-progression, and 15-minute session adaptation, and add lightweight static diagrams/cues so cautious beginners aren't alienated.
+1. **Drop $29/month and treat $19/month as a ceiling, not a default** — backed by [0/5 scored above 4/10 on paying $29/month, while 4/5 scored 2 or below] and [2/5 scored 6+ on $19/month: P4 at 7/10 and P1 at 6/10]. Next step: test a lower monthly price (around $9–$12/month), an annual option, and a $35–$40 one-off purchase with real Australian gym-goers before committing to $19/month.
+2. **Lead with "no video fluff" only if the planner handles real progression** — backed by [4/5 rated no-video appeal 5 or above: P4 at 8/10, P1 at 7/10, P5 at 6/10, P3 at 5/10] and P4's insistence on progressive overload and equipment swaps rather than static workouts. Next step: test messaging around "open, lift, done in 25 minutes" and confirm during user tests that automated progression feels noticeably better than free templates.
+3. **Remove risk with a 14-day trial, offline access, and clear technique cues** — backed by P3's hesitation at 4/10 for $19/month, P1's conditional 6/10 for offline shift-friendly sessions, and P5's 2/10 at $19/month despite 6/10 appeal. Next step: run live interviews with 8–10 everyday Australian gym-goers — especially shift workers and 24/7 gym members — to test whether a free trial, optional text/GIF form cues, or a one-off buy-in converts fence-sitters.
 
 ## Golden Combos
-- **Golden Pricing & Packaging:** $5–$12/month (or ~$30–$49 one-off) + optional 14-day free trial, framed around fast auto-progression and short-session reshuffling rather than "basic planner." P5 would still entertain $19/month if reshuffling is seamless, whereas P1, P2, P3, and P4 all push back sharply on $19/month and reject $29/month completely.
-
-## Summary
-**Who they are:** Five everyday Australian gym-goers across Melbourne, Perth, Adelaide, Brisbane, and Newcastle, spanning ages 23 to 54 — mixing a price-sensitive commuter, a time-poor shift worker, a cautious post-injury returner, a spreadsheet-tracking apprentice, and a time-strapped suburban parent.
-
-**Key findings:**
-1. $29/month fails completely (0/5 willing; 4/5 scored 0/10, P5 scored 3/10).
-2. $19/month only appeals to 1/5 (P5 at 7/10), while the other 4/5 score 0–3/10 due to Australian gym-price anchors and free alternatives.
-3. "No videos" appeals to minimalists (P2, P4) who want zero clutter, but cautious users (P3) still want basic form cues and busy parents (P5) pay for time-saving adaptability rather than a static plan.
-
-**Top 3 takeaways:**
-1. Kill $29/month for a video-free planner.
-2. Test $5–$12/month or a one-off purchase instead of $19/month.
-3. Sell time-saving schedule adaptation and clean progression tracking, with lightweight static exercise cues.
-
-**Golden combos:**
-- **Pricing:** $8–$12/month with a free trial (or a ~$35 one-off unlock); only P5 accepts $19/month and nobody accepts $29/month.
+- **Golden price point:** **$19/month (or lower entry tier)** is the only tested monthly price with real interest — 2/5 scored 6+ (P4 at 7/10, P1 at 6/10) and P3 (4/10) was open to trying it after a free trial, whereas 0/5 scored above 4/10 on $29/month (highest was P4 at 4/10). **Who disagreed:** P2 (2/10 at $19/month, citing his $12 a week gym and free apps) and P5 (2/10 at $19/month, rejecting recurring direct debits in favour of a one-off price); P1 (2/10) and P4 (4/10) both rejected $29/month.
+- **Golden positioning:** **"Simple home-workout planner — zero video fluff, just 25-minute sessions that progress automatically."** The stripped-back angle scored 5/10 or above with 4/5 of the panel (P4: 8/10, P1: 7/10, P5: 6/10, P3: 5/10) because regular lifters want efficiency rather than video follow-alongs. **Who disagreed:** P2 (4/10 — sees a plain planner without videos as easily replaced by free spreadsheets and YouTube) and P3 partially pushed back on missing technique cues despite rating appeal 5/10.
+- **Golden packaging hook:** **A 14-day free trial with offline mode, paired with a clear one-off purchase option (around $35–$40).** This addresses P3's need to test before paying and P1's need for shift-friendly offline workouts, while giving P5 (6/10 appeal, 2/10 at $19/month) an ownership path without a monthly direct debit. **Who disagreed:** P2 (2/10 at $19/month, 0/10 at $29/month) remains unlikely to pay while free alternatives sit one tap away.
 
 ## Footnote
-*Synthetic personas (N=5) for everyday Australian gym-goers (en-AU, Research flavour), based on the brief — not real respondents. Research: ideate and prioritise only; validate with real users before spending money or publishing claims.*
+*Synthetic personas (N=5) for a simple home-workout planner app with no video classes in Australia (AUD), based on the brief — not real respondents. Research: ideate and prioritise only; validate with real users before spending money or publishing claims.*

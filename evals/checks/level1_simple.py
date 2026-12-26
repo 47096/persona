@@ -308,6 +308,57 @@ def extract_all_question_scores(text: str) -> Dict[int, Dict[str, int]]:
     if result:
         return result
 
+    # Pattern A0: Per-Persona Scores Markdown table (| Persona | ... | Q1 ... | Q2 ... |)
+    tbl_scores: Dict[int, Dict[str, int]] = {}
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            continue
+        cells = [c.strip() for c in stripped.strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        pm = re.match(r"^\**(P\d+)\**$", cells[0], flags=re.IGNORECASE)
+        if not pm:
+            continue
+        pid = pm.group(1).upper()
+        q_idx = 0
+        for cell in cells[1:]:
+            qn_m = re.search(r"\bQ(\d+)\b", cell, flags=re.IGNORECASE)
+            val_m = re.fullmatch(r"\**(\d+)(?:\s*/\s*10)?\**", cell)
+            if qn_m and not val_m:
+                q_idx = int(qn_m.group(1))
+                continue
+            if val_m:
+                q_idx += 1
+                tbl_scores.setdefault(q_idx, {})[pid] = int(val_m.group(1))
+    if tbl_scores:
+        return tbl_scores
+
+    # Pattern D0: Persona headings OR bold bullets followed by per-question score lines
+    # e.g. "### P1 - Maya Lin" or "- **P1 - Dave**" with "- **Q1 (...): 8/10**" or "- **Q1 ($19/mo) - 2/10:**"
+    p_headings = list(re.finditer(r"^(?:#{3,6}|[-*]\s+\**)\s*(P\d+)\b[^\n]*", text, flags=re.MULTILINE | re.IGNORECASE))
+    if p_headings:
+        p_q_scores: Dict[int, Dict[str, int]] = {}
+        for i, pm in enumerate(p_headings):
+            pid = pm.group(1).upper()
+            start = pm.end()
+            end = p_headings[i + 1].start() if i + 1 < len(p_headings) else len(text)
+            blk = text[start:end]
+            for qm in re.finditer(
+                rf"^\s*[-*]\s+\**\s*Q(\d+)\b[^:\n]*?(?:\**\s*[:{DASH_CLASS}]|\s+-\s+)\s*[*_\s]*(\d+)\s*/\s*10\b",
+                blk,
+                flags=re.MULTILINE | re.IGNORECASE,
+            ):
+                p_q_scores.setdefault(int(qm.group(1)), {})[pid] = int(qm.group(2))
+        if p_q_scores:
+            return p_q_scores
+
+    # Pattern D1: Persona bullets with explicit inline score "- **P1 (Maya):** 9/10"
+    for pm in re.finditer(r"^\s*[-*]\s+\**\s*(P\d+)\b[^:\n]*:\s*[*_\s]*(\d+)\s*/\s*10\b", text, flags=re.MULTILINE | re.IGNORECASE):
+        result.setdefault(1, {})[pm.group(1).upper()] = int(pm.group(2))
+    if result:
+        return result
+
     # Pattern D: Inline "Scores: pack one **6/10** ... Trust **5/10**" under **P1 ...** blocks
     p_blocks = list(re.finditer(r"^\*\*\s*(P\d+)\b[^\n]*", text, flags=re.MULTILINE | re.IGNORECASE))
     if p_blocks:
@@ -323,8 +374,8 @@ def extract_all_question_scores(text: str) -> Dict[int, Dict[str, int]]:
         if result:
             return result
 
-    # Pattern E: "P1 scored 3/10" or "P1: 3/10"
-    for pm in re.finditer(r"\b(P\d+)\b[^.\n]*\b(?:scored|rates?|gave|gives)\s*[\*_\s]*(\d+)\s*/\s*10\b", text, flags=re.IGNORECASE):
+    # Pattern E: Direct clause "P1 scored 3/10" (no crossing commas/semicolons/parentheses)
+    for pm in re.finditer(r"(?<![A-Za-z0-9_])(P\d+)\b\s*(?:scored|rates?|gave|gives)\s+[*_\s]*(\d+)\s*/\s*10\b", text, flags=re.IGNORECASE):
         result.setdefault(1, {})[pm.group(1).upper()] = int(pm.group(2))
 
     return result
@@ -623,22 +674,25 @@ def check_flavour_separation(text: str, flavour: str) -> CheckResult:
             r"\bvalidated\s+by\s+real\s+(?:customers|users|buyers)\b|"
             r"\bproven\s+(?:product[- ])?market\s+fit\b|"
             r"\bstatistically\s+significant\b|"
-            r"\bmarket\s+research\s+proves?\b",
+            r"\bmarket\s+research\s+proves?\b|"
+            r"\bresearch:\s*ideate\s+and\b|"
+            r"\bvalidate\s+with\s+real\s+users\s+before\s+spending\s+money\b",
             lower,
         ))
         if has_play_marker and not pretends_market:
             return CheckResult("Play vs Research stays separate", True, "Clearly labelled as Play / fictional, not market research.")
-        return CheckResult("Play vs Research stays separate", False, "Play report must be labelled as fictional and kept separate from market research.")
-
-    # Research flavour: must not dress fictional entertainment up as real market research.
+        return CheckResult("Play vs Research stays separate", False, "Play report must be labelled as fictional and kept separate from market research (do not include the Research disclaimer).")
+    # Research flavour: must not dress fictional entertainment up as real market research or include the Play disclaimer line.
     mixes_play_into_research = bool(re.search(
         r"\bfictional\s+characters?\s+(?:for\s+entertainment\s+)?(?:confirm|prove|validate)\s+market\b|"
-        r"\bfictional\s+characters?\s+for\s+entertainment/prototyping\b",
+        r"\bfictional\s+characters?\s+for\s+entertainment/prototyping\b|"
+        r"\bplay:\s*fictional\s+characters?\b|"
+        r"\bfor\s+entertainment(?:/prototyping)?\s*;\s*not\s+market\s+evidence\b",
         lower,
     ))
     if not mixes_play_into_research:
         return CheckResult("Play vs Research stays separate", True, "Structured as a Research report and kept separate from fictional Play framing.")
-    return CheckResult("Play vs Research stays separate", False, "Research report mixes fictional Play framing with market research claims.")
+    return CheckResult("Play vs Research stays separate", False, "Research report mixes fictional Play framing or Play disclaimer text with a Research report.")
 
 
 def _strip_proper_nouns(text: str) -> str:
