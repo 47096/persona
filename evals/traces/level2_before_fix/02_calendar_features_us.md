@@ -1,0 +1,36 @@
+## Executive Summary
+- **Headline takeaway:** Automatic focus-time blocking clearly beats weekly manager workload summaries as a first product (average value 7.0 vs. 3.3; 3/4 want it shipped first), driven by strong bottom-up demand from individual contributors and far lower organizational friction.
+- **Main friction:** Manager workload summaries trigger immediate surveillance and HR backlash from employees and IT (3/4 rate comfort at 3/10 or below), yet the sole people manager (P2) is the only respondent who sees a direct budget-holder reason to buy summaries first.
+- **Standout persona:** Derek Kowalski (P2, time-strapped support ops lead) — the lone manager in the panel flips the preference (7/10 for manager summaries vs. 6/10 for focus blocking) because he feels remote burnout blind spots and controls a team budget, exposing the core tension between user pull and buyer willingness to pay.
+
+## The Cast
+- **P1 - Maya Lin, calendar-protecting staff engineer:** Senior backend engineer at a 250-person SaaS company in Austin, TX. High political capital, no direct reports, ~12 hours/week of deep work. Wants contiguous coding blocks; fears surprise meeting creep and productivity surveillance. Deal-breaker: manager-facing individual calendar tracking without opt-in. Voice: blunt, dry, technical.
+- **P2 - Derek Kowalski, time-strapped support ops lead:** Customer support operations lead managing 9 remote reps across US time zones out of Chicago, IL. Time-poor, $500/mo discretionary budget, real staffing authority. Wants early burnout signals and balanced queues; fears tool bloat and team backlash. Deal-breaker: focus blocks without emergency overrides. Voice: fast-talking, direct, operational.
+- **P3 - Priya Nair, budget-tight freelance product designer:** Independent UX designer in Raleigh, NC, juggling 4–5 retainer clients across Google and Outlook calendars. Strict personal SaaS budget (under $12/mo), high autonomy. Wants predictable heads-down design blocks; fears overbooking and client visibility into automated rules. Deal-breaker: per-seat pricing above $12/mo or any client/manager workload reporting. Voice: candid, practical, boundary-conscious.
+- **P4 - Greg Halvorsen, risk-averse IT compliance manager:** IT systems and compliance manager for a 120-person remote healthcare services firm in Denver, CO. Controls software approval and security review under strict HR and labor guidelines. Wants predictable audit capacity; fears shadow IT, broken partner invites, and HR grievances. Deal-breaker: individual manager workload views without employee opt-in. Voice: measured, formal, governance-focused.
+
+## Scoreboard
+| Question | Avg (0-10) | Median | Top / bottom split |
+|----------|------------|--------|--------------------|
+| Q1: Value of automatic focus-time blocking | 7.0 | 7.0 | High (P1, P3: 8–9) vs. mid-range (P2, P4: 5–6, citing escalation overrides and calendar-policy controls) |
+| Q2: Comfort with weekly workload summaries sent to managers | 3.3 | 2.5 | High (P2: 7, manager seeking burnout visibility) vs. low (P1, P3, P4: 1–3, citing surveillance fears and HR risk) |
+| Q3: Likelihood to adopt/advocate an app built around focus-time blocking | 6.5 | 6.5 | High (P1, P3: 7–8, strong individual pull) vs. cautious mid-range (P2, P4: 5–6, need guardrails and opt-in controls) |
+| Q4: Likelihood to adopt/advocate an app built around weekly manager summaries | 3.3 | 2.5 | High (P2: 7, sole manager with budget pain) vs. low (P1, P3, P4: 1–3, non-starter or blocked without HR sign-off) |
+
+## Themes
+- **Bottom-up adoption pull vs. top-down buyer budget** — Individual contributors and solo workers strongly pull for personal focus protection (Q1 avg 7.0), while the only manager in the panel prefers workload summaries (7/10) because he already holds budget for retention and burnout risk -> *"Ship automatic focus-time blocking first because people across companies can adopt it without waiting for an employer mandate." (P3, budget-tight freelance product designer)*
+- **Surveillance reflex blocks individual manager reports** — 3/4 respondents immediately equate manager-facing weekly calendar summaries with productivity policing, gaming, or HR disputes unless outputs are strictly anonymized -> *"The second my calendar minutes get packaged into a weekly summary for my VP, people start treating 'open calendar' as 'not working' and 'dense calendar' as 'high performer.'" (P1, calendar-protecting staff engineer)*
+- **Automation without guardrails still gets rejected** — Even strong supporters of automatic focus-time blocking hold back top scores (4/4 score between 5 and 9, none 10) unless they control overrides, external visibility, and calendar-policy boundaries -> *"Automatic calendar writes can break external vendor invites or double-book recurring board reviews if the rules aren't tightly bounded." (P4, risk-averse IT compliance manager)*
+
+## Takeaways
+1. **Lead MVP with automatic focus-time blocking, but design it as a team-respecting defense layer** — backed by 4/4 rating its value 5/10 or higher and 3/4 choosing it to ship first. Next step: prototype opt-in focus blocks with explicit emergency overrides, simple external busy status, and controls that never overwrite existing invites.
+2. **Gate any manager workload summaries behind strict trust controls and anonymization** — backed by 3/4 rating manager summary comfort at 3/10 or lower due to surveillance and HR risk. Next step: if testing manager insights at all, frame them strictly as team-level aggregate capacity trends shared transparently with employees, not individual scorecards.
+3. **Validate the manager buying hypothesis before building a B2B reporting dashboard** — backed by 1/4 (P2) preferring manager summaries because managers hold team software budgets. Next step: interview 3–5 US remote engineering and support managers alongside ICs to test whether a manager will actually pay for a focus-first calendar app without individual workload reports.
+
+## Golden Combos
+- **Golden flagship concept (Focus-first with visible guardrails):** Ship automatic focus-time blocking first with user-controlled override rules, standard "Busy" visibility for external clients, and zero meeting displacement — resonates across all 4/4 profiles, though Derek Kowalski (P2, time-strapped support ops lead) disagreed on priority, arguing manager workload summaries solve a more urgent budget-backed retention problem.
+- **Golden trust-safe manager framing (Team-level burnout pulse, not individual tracking):** Replace per-person weekly workload summaries with opt-in, anonymized team-level capacity and after-hours meeting trends visible to both managers and employees — unlocks conditional interest from Derek (P2) and Greg (P4), though Maya Lin (P1) and Priya Nair (P3) remain skeptical and would still prefer manager reports stay out of the core app entirely.
+
+## Footnote
+*Synthetic personas (N=4) for US remote workers (US market locale, research flavor) comparing two team calendar app ideas, based on the brief — not real respondents.
+Research: ideate and prioritize only; validate with real users before spending money or publishing claims. Follow local ad and research rules if you publish anything commercial.*

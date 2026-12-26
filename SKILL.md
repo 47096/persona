@@ -30,6 +30,7 @@ Both are valid. Keep the persona math honest in both.
 - Play flavour: still mark outputs as fictional. Do not dress comedy as market data.
 - Match the requested language and regional spelling across the ENTIRE report (including quotes, takeaways, and the Footnote). For US English (`en-US` / US locale), use US spellings everywhere (such as `flavor`, `prioritize`, `organizational`, `skeptical`, `underutilized`). For UK/AU English (`en-GB` / `en-AU`), use UK/AU spellings everywhere (such as `flavour`, `prioritise`, `organisational`, `sceptical`, `underutilised`).
 - Always include the literal heading `## Footnote` on its own line directly above the italicised disclaimer (never omit the heading, even when adding a `---` divider).
+- Keep every count, threshold label, superlative, and paraphrase strictly grounded in the listed per-persona scores and answers. Never mislabel a score range (for example, never write "3 or below" when listing a score of 4), never miscount `X/N` across sections, never call someone the "highest" scorer unless they actually hold the highest displayed score, and never turn a conditional or hesitant answer into an immediate "no" or strong "yes".
 
 ## Instructions
 
@@ -122,6 +123,11 @@ Research: ideate and [prioritise (en-GB/en-AU) | prioritize (en-US)] only; valid
 Play: fictional characters for entertainment/prototyping; not market evidence. Follow local ad/research rules if you publish anything commercial.*
 ```
 
+Before finishing, run a silent grounding and count check across every section (including Summary):
+- **Exact threshold labels:** every score range (for example `3 or below` or `6+`) must match the actual numbers listed next to it.
+- **Exact derived counts:** sum every `X/N` cited in Executive Summary, Scoreboard, Themes, Takeaways, Golden Combos, and Summary directly from the listed per-persona scores in the report.
+- **Exact superlatives and verbatim grounding:** name a persona the highest or lowest only if their displayed score is actually the highest or lowest, and ensure every theme, takeaway, and Golden Combo reflects what each persona truly said and scored rather than exaggerating or softening their answer.
+
 ### Step 5 — SUMMARY
 
 After the report:
@@ -171,3 +177,4 @@ Stay on the same cast unless asked to rebuild.
 | They want a file | Write `persona-report.md` in the working directory |
 | `check_report.py` flags missing sections | Fill Executive Summary / Scoreboard / Themes / Takeaways / Golden Combos / Footnote (including the literal `## Footnote` heading) and re-check |
 | UK/AU spelling slipped into a US report | Re-check quotes, takeaways, and Footnote: use US spelling (`prioritize`, `organizational`, `skeptical`, `underutilized`) when US English was requested |
+| Summary, Themes, or Takeaways contradict the Scoreboard or quotes | Re-check exact score ranges, recompute every `X/N` count from the listed per-persona scores, verify who holds the highest score, and match each persona's actual answer |
