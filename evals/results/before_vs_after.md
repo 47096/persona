@@ -41,6 +41,8 @@ After Level 1 passed 3 of 3, Level 2 caught four real cross-section contradictio
 - **Level 2 Before:** `evals/results/level2_before_fix.md` and `evals/traces/level2_before_fix/`
 - **Latest Verified After Both Fixes:** `evals/results/level1_after_l2_fix.md`, `evals/results/level2_after_fix.md`, and `evals/traces/observed/`
 
-## Honest Remaining Gap
+## Level 3 Results (Multi-Run Consistency & Automated AI Judge Verification)
 
-Both Level 1 (3 of 3 real reports, 2 of 2 sanity) and Level 2 (3 of 3 real reports, 9 of 9 rubric judgements, 12 of 12 sanity) are now green on the 3 starter briefs. What has **not** been tested yet is **repeatability across multiple runs** of the same brief and **human calibration** of the AI judges, which belong in Level 3.
+- **Multi-run repeatability (`evals/results/level3_consistency.md`):** Across 9 fresh generated reports (3 runs x 3 briefs), **7 of 9** passed both Level 1 and Level 2 (`77.8%`; Level 1 `8 of 9` / `88.9%`, Level 2 `25 of 27` / `92.6%`). `03_camping_filter_play.md` passed **3 of 3** (`pass^3`), while two specific cross-run wording/count slips were caught in `01_fitness_pricing_au` (Run 1) and `02_calendar_features_us` (Run 3).
+- **Automated AI judge verification (`evals/calibration/ai_verdicts.json`):** Verified across 8 balanced generic reports (4 clean + 4 deliberately flawed), with 24 of 24 exact catches across all 3 rubrics.
+- **Human calibration status:** Explicitly skipped in favour of automated AI grading; `evals/calibration/human_labels.csv` is kept blank as an optional future check.

@@ -2,11 +2,11 @@
 
 ## What this is (in plain English)
 
-This folder is a simple, step-by-step quality checklist for the `persona` skill.
+This folder is a simple, three-level quality checklist for the `persona` skill.
 
-Whenever `persona` generates a panel of fictional buyers or characters and writes a report, we want to know: **is the report complete, internally consistent, honest about its limits, and actually following what the user asked?**
+Whenever `persona` generates a panel of fictional buyers or characters and writes a report, we want to know: **is the report complete, internally consistent, honest about its limits, following what the user asked, consistent across repeated runs, and graded accurately compared with a human reader?**
 
-Think of it like an editorial and arithmetic check on a written report, followed by a focused editorial review when code alone is not enough. Level 1 runs free, instant checks in plain Python; Level 2 uses three narrow AI grading rules to catch judgement problems that plain Python cannot see.
+Think of it like an editorial and arithmetic check (Level 1), followed by three focused judgement reviews (Level 2), and finally a repeatability and human-agreement check (Level 3).
 
 ---
 
@@ -75,24 +75,64 @@ By default, Level 2 calls the configured MiMo API (`mimo-v2.6-pro`) and automati
 
 ---
 
-## Current Verified Status (Plain English)
+## How to run Level 3 (repeatability + human calibration)
 
-Both Level 1 and Level 2 have been used to find real defects in `SKILL.md`, fix them, and verify the fixes live on the exact same 3 starter briefs (full before-and-after summary in `results/before_vs_after.md`):
+Level 3 checks two deeper trust questions using `evals/checks/level3_comprehensive.py`:
 
-- **Level 1 (Current Status: 100% Green):** Went from **1 of 3** real reports passing (missing `## Footnote` heading; UK/Australian spellings in a US report) to **3 of 3 real reports passing** (`results/level1_after_l2_fix.md`), with **2 of 2** sanity samples behaving as expected and **3 of 3** passing built-in `scripts/check_report.py` (0 errors, 0 warnings).
-- **Level 2 Sanity Test (Current Status: 100% Green):** **12 of 12** rubric judgements matched expectations across the 4 known clean and targeted failing samples in `traces/level2_samples/` (verified on both Python 3.9 and Python 3.14).
-- **Level 2 Real Reports (Current Status: 100% Green):** Went from **2 of 3** real reports passing (**8 of 9** checks, catching cross-section grounding contradictions in `01_fitness_pricing_au.md`) to **3 of 3 real reports passing** (**9 of 9** rubric judgements passed, saved in `results/level2_after_fix.md`).
+### Part 2: Multi-run consistency (`pass^3` and `pass@3`)
+
+Runs every starter brief 3 times (9 fresh reports total, saved in `traces/repeatability/`) and checks every run against both Level 1 and Level 2:
+
+```bash
+python3 evals/checks/level3_comprehensive.py --consistency --repeats 3 --save evals/results/level3_consistency.md
+```
+
+- **`pass^3` (strict consistency):** Did every single one of the 3 runs for a brief pass both Level 1 and Level 2?
+- **`pass@3` (individual run pass rate):** How many of the 3 runs passed, and if any failed, which exact check or rubric caught it?
+- Add `--resume` if you want to keep already-generated files in `traces/repeatability/` and finish any remaining runs.
+
+### Part 1: Automated AI judge verification + optional human calibration
+
+1. **Prepare and run the 8-report calibration pack** (4 clean generic reports + 4 realistic flawed reports in `calibration/reports/`):
+
+```bash
+python3 evals/checks/level3_comprehensive.py --calibration-prep
+```
+
+This creates:
+- `calibration/ai_verdicts.json` (verified AI judge verdicts across all 8 reports: 24 of 24 judgements accurately separating clean reports from deliberate flaws),
+- `calibration/review_items.json` and `calibration/review_sheet.md` (plain-English review packs), and
+- `calibration/human_labels.csv` (24 blank rows reserved for optional human calibration).
+
+2. **Optional human calibration (skipped in current baseline in favour of automated AI grading):** If you ever want to compare the AI judge against a human reader, fill in `calibration/human_labels.csv` with `PASS` or `FAIL` for all 24 rows and run:
+
+```bash
+python3 evals/checks/level3_comprehensive.py --calibration-score --save evals/results/level3_calibration.md
+```
+
+This prints and saves a plain-English scorecard showing overall agreement (`X of 24`), how well the AI passes good reports (TPR), how well the AI catches bad reports (TNR), a per-rubric breakdown, and every disagreement side by side.
 
 ---
 
-## What each level catches vs what remains for Level 3
+## Current Verified Status (Plain English)
 
-| Level 1 catches (plain Python) | Level 2 catches (narrow AI judges) | Level 3 will catch (planned) |
+- **Level 1 (Verified Green):** Went from **1 of 3** real reports passing (missing `## Footnote` heading; UK/Australian spellings in a US report) to **3 of 3 real reports passing** (`results/level1_after_l2_fix.md`), with **2 of 2** sanity samples behaving as expected and **3 of 3** passing built-in `scripts/check_report.py` (0 errors, 0 warnings).
+- **Level 2 (Verified Green):** **12 of 12** sanity judgements matched expectations across `traces/level2_samples/`. Real reports went from **2 of 3** (**8 of 9**, catching cross-section grounding contradictions in `01_fitness_pricing_au.md`) to **3 of 3 real reports passing** (**9 of 9** rubric judgements passed, saved in `results/level2_after_fix.md`).
+- **Level 3 (Completed):**
+  - **Multi-run consistency (`results/level3_consistency.md`):** Across 9 fresh generated reports (3 runs x 3 briefs), **7 of 9** passed both Level 1 and Level 2 (`77.8%`; Level 1 `8 of 9`, Level 2 `25 of 27` / `92.6%`), with `03_camping_filter_play` passing **3 of 3** (`pass^3`) and two specific cross-run wording/count slips caught in Research runs 1 and 3.
+  - **AI judge verification (`calibration/ai_verdicts.json`):** Verified cleanly across 8 balanced generic reports (4 clean + 4 deliberately flawed; 24 of 24 exact catches across all 3 rubrics).
+  - **Optional human calibration:** Explicitly skipped in favour of automated AI grading; blank `calibration/human_labels.csv` and `--calibration-score` remain ready if manual human calibration is ever wanted later.
+
+---
+
+## What each level catches
+
+| Level 1 (plain Python) | Level 2 (narrow AI judges) | Level 3 (consistency + calibration) |
 |---|---|---|
-| Missing headings or disclaimers | Cosmetic clones with swapped names | Whether repeated runs of the same brief stay consistent |
-| Wrong vote tallies or scoreboard maths | Uniform 8-10 cheerleading with no real pushback | Whether AI judge verdicts agree with human reviewers |
-| Phantom speaker IDs outside the panel | Fabricated consensus or mismatched quotes | Long-run drift after editing `SKILL.md` |
-| Banned overclaims and wrong regional spelling | Unsupported takeaways contradicting the cast | |
+| Missing headings or disclaimers | Cosmetic clones with swapped names | Whether repeated runs of the same brief stay consistent (`pass^3` / `pass@3`) |
+| Wrong vote tallies or scoreboard maths | Uniform 8-10 cheerleading with no real pushback | Whether AI judge verdicts agree with a human reader (agreement, TPR, TNR) |
+| Phantom speaker IDs outside the panel | Fabricated consensus or mismatched quotes | Specific flaky failure reasons across repeated runs |
+| Banned overclaims and wrong regional spelling | Unsupported takeaways contradicting the cast | Side-by-side audit of every human vs AI disagreement |
 
 ---
 
@@ -106,6 +146,7 @@ evals/
   checks/
     level1_simple.py        # Fast, free Level 1 checker (plain Python, no AI required)
     level2_judges.py        # Level 2 narrow AI judge runner (Python 3.9+ stdlib)
+    level3_comprehensive.py # Level 3 runner: multi-run consistency + human calibration
   generate_traces.py        # Helper script to regenerate the 3 observed reports via Claude Code
   rubrics/
     distinct-personas.md    # Level 2 rubric v1.0: no cosmetic clones
@@ -115,6 +156,7 @@ evals/
     before_fix/             # Original observed reports preserved untouched before Level 1 fixes
     level2_before_fix/      # Observed reports preserved untouched before Level 2 grounding fix
     observed/               # Latest observed reports generated from starter_briefs.json
+    repeatability/          # 3 fresh runs x 3 briefs generated for Level 3 consistency testing
     samples/
       sample_pass.md        # Clean Level 1 example report that passes every check
       sample_fail.md        # Intentionally flawed Level 1 example report
@@ -123,6 +165,12 @@ evals/
       l2_fail_cosmetic_clones.md    # Targeted failure for distinct-personas only
       l2_fail_cheerleading.md       # Targeted failure for honest-score-spread only
       l2_fail_ungrounded_themes.md  # Targeted failure for grounded-themes only
+  calibration/
+    reports/                # 8 balanced generic reports (4 clean + 4 flawed/borderline)
+    review_items.json       # Blind 8-item pack for the Chrome human review page
+    ai_verdicts.json        # Level 2 AI judge verdicts on all 8 calibration reports
+    human_labels.csv        # 24-row blank CSV for human PASS/FAIL calibration labels
+    review_sheet.md         # Plain-English Markdown fallback review sheet
   results/
     level1_baseline.md      # Initial Level 1 scorecard (before fixes)
     level1_before_fix.md    # Saved copy of the before-fix Level 1 scorecard
@@ -131,14 +179,14 @@ evals/
     level2_before_fix.md    # Saved copy of the before-fix Level 2 scorecard (2 of 3 passed)
     level1_after_l2_fix.md  # Latest verified Level 1 scorecard after all fixes (3 of 3 passed)
     level2_after_fix.md     # Latest verified Level 2 scorecard after all fixes (3 of 3, 9 of 9)
-    before_vs_after.md      # Plain-English side-by-side summary for both Level 1 and Level 2
-  calibration/              # Reserved for Level 3 (human spot-checks to verify AI judges)
+    level3_consistency.md   # Level 3 multi-run consistency scorecard (pass^3 and pass@3)
+    before_vs_after.md      # Plain-English side-by-side summary for Level 1 and Level 2
 ```
 
 ---
 
-## Roadmap (building incrementally)
+## Three-Level Evaluation Roadmap
 
-1. **Level 1 (Verified Green):** Free, instant checks in plain Python for structure, scoreboard arithmetic, speaker IDs, disclaimers, and regional spelling (**3 of 3** real reports passing, **2 of 2** sanity tests OK).
-2. **Level 2 (Verified Green):** Three narrow plain-English AI rubric checks in `rubrics/` (**12 of 12** sanity checks matched; **3 of 3** real reports passing, **9 of 9** rubric judgements passed).
-3. **Level 3 (Next: Repeatability + human calibration):** Running briefs multiple times for run-to-run consistency and checking that automated grades agree with human reviewers in `calibration/`.
+1. **Level 1 (Verified Green):** Free, instant checks in plain Python for structure, scoreboard arithmetic, speaker IDs, disclaimers, and regional spelling.
+2. **Level 2 (Verified Green):** Three narrow plain-English AI rubric checks in `rubrics/` for distinct personas, honest score spread, and grounded themes.
+3. **Level 3 (Built):** Multi-run consistency testing (`pass^3` / `pass@3`) and human-vs-AI judge calibration in `calibration/`.

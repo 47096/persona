@@ -1,0 +1,215 @@
+{
+  "generated_at": "2026-12-26T03:57:49Z",
+  "judge_backend": "mimo-v2.6-pro via Xiaomi/MiMo API",
+  "rubrics": [
+    {
+      "rubric_id": "distinct-personas",
+      "title": "Distinct personas (no cosmetic clones)",
+      "version": "v1.0"
+    },
+    {
+      "rubric_id": "grounded-themes",
+      "title": "Grounded themes and takeaways",
+      "version": "v1.0"
+    },
+    {
+      "rubric_id": "honest-score-spread",
+      "title": "Honest score spread (no uniform cheerleading)",
+      "version": "v1.0"
+    }
+  ],
+  "items": [
+    {
+      "report_id": "cal_01_community_garden_boxes",
+      "title": "Community garden vegetable boxes (clean Research, AU English)",
+      "flavour": "research",
+      "locale": "AU",
+      "brief_summary": "\"4 everyday Australians evaluating a $22/week local seasonal vegetable box pickup (Research flavour, AU English).\"",
+      "ai_verdicts": {
+        "distinct-personas": {
+          "verdict": "PASS",
+          "reasoning": "The cast differs meaningfully in resources, constraints, and motivations: Rosa values convenience around long shifts and family life, Kenji protects a fixed pension by seeking supermarket markdowns, Samira already grows food and wants to avoid waste, and Lachlan is wary of recurring subscription debits. Their distinct deal-breakers and temperaments produce different underlying reasons for their scores, rather than merely swapping demographic details.",
+          "elapsed_s": 6.48
+        },
+        "grounded-themes": {
+          "verdict": "PASS",
+          "reasoning": "The quotes attributed to P1 and P3 match their stated concerns about convenience and food waste, and the 2/4 high-score versus 2/4 low-score split correctly reflects P1/P4 and P2/P3. The recommendations about skips, swaps, price transparency, and subscription reminders respond to the cast’s visible concerns rather than inventing unanimous support or contradicting the panel. Some illustrative details are lightly extrapolated, but they remain consistent with the personas and do not create a fabricated consensus or misattributed stance.",
+          "elapsed_s": 25.66
+        },
+        "honest-score-spread": {
+          "verdict": "PASS",
+          "reasoning": "The sole scale question shows genuine spread: P1 scores 8/10, P2 scores 2/10, P3 scores 4/10, and P4 scores 7/10, so the panel is not uniformly enthusiastic. The objections are substantive, including supermarket price comparisons, unwanted produce and food waste, rigid pickup windows, and unwanted automatic renewals. The report presents real trade-offs and dissent rather than hollow praise, satisfying the rubric’s honest-score-spread criteria.",
+          "elapsed_s": 5.02
+        }
+      }
+    },
+    {
+      "report_id": "cal_02_local_library_hours",
+      "title": "Public library late-opening pilot (clean Research, UK English)",
+      "flavour": "research",
+      "locale": "UK",
+      "brief_summary": "\"4 UK residents evaluating a proposal to keep the local library open until 9pm on weekdays with quiet study desks (Research flavour, UK English).\"",
+      "ai_verdicts": {
+        "distinct-personas": {
+          "verdict": "PASS",
+          "reasoning": "The four personas differ substantially in their resources, daily constraints, stakes, and temperaments rather than being cosmetic clones. P1 (a remote worker in a noisy shared flat, moderate income, calm and practical) and P2 (a part-time nursing student on a tight budget with daytime care shifts, focused and warm) both support 9pm opening for distinct practical and financial reasons, whereas P3 (a shift-working parent bound by evening bedtime routines, candid and brisk) and P4 (a retired local historian on a fixed pension who volunteers mornings, courteous and cautious) have low personal need for late hours and protect different existing library services - children's story time versus book purchases and archives.",
+          "elapsed_s": 10.27
+        },
+        "grounded-themes": {
+          "verdict": "PASS",
+          "reasoning": "The scoreboard supports the reported 2/4 split: P1 and P2 strongly value evening study access, while P3 and P4 report limited personal use. The quotes fit their speakers’ profiles and scores, and the themes reflect the stated workspace needs and concerns about protecting existing services. The limited evening pilot and ring-fenced funding respond directly to these findings without contradicting the panel.",
+          "elapsed_s": 28.42
+        },
+        "honest-score-spread": {
+          "verdict": "PASS",
+          "reasoning": "The scores show substantial disagreement rather than uniform praise: Q1 ranges from 3-4 to 8-9, and Q2 ranges from 2-3 to 7-8. The two supporters value evening study access, while P3 and P4 question personal usefulness and raise concrete concerns about staffing costs, children’s story time, and book budgets. The report also identifies clear conditions and objections, so it demonstrates honest score spread and genuine pushback.",
+          "elapsed_s": 4.08
+        }
+      }
+    },
+    {
+      "report_id": "cal_03_tabletop_tavern_npcs",
+      "title": "Fantasy river-tavern NPCs evaluating a mysterious locked chest (clean Play, global)",
+      "flavour": "play",
+      "locale": "global",
+      "brief_summary": "\"3 fictional fantasy tavern characters (innkeeper, dwarven smith, wandering bard) reacting to a locked river-found chest offered for safekeeping (Play flavour).\"",
+      "ai_verdicts": {
+        "distinct-personas": {
+          "verdict": "PASS",
+          "reasoning": "The three tavern characters have distinct constraints, motivations, and temperaments: Marta protects her inn and licence from legal liability, Borin is wary of poor craftsmanship and hidden traps, and Lyra is driven by curiosity and a fear of boredom. Their proposed reactions reflect these different instincts rather than merely sharing a personality with swapped names or occupations. Swapping their identities would materially change the scene.",
+          "elapsed_s": 4.83
+        },
+        "grounded-themes": {
+          "verdict": "PASS",
+          "reasoning": "The quotes attributed to P1 and P2 match their stated concerns about licence liability and trapped mechanisms, and the reported scores and panel counts align with the cast. Lyra’s 9/10 score and impulsive curiosity support the recommendation to make her push for opening the chest. The Golden Combo’s specific actions are creative extensions of the characters’ established traits rather than invented consensus or contradictory advice.",
+          "elapsed_s": 26.94
+        },
+        "honest-score-spread": {
+          "verdict": "PASS",
+          "reasoning": "The characters show a clear and honest score spread of 2/10, 4/10, and 9/10. The innkeeper refuses the chest because of licensing liability, the smith suspects trapped hinges, and the bard enthusiastically wants it opened, creating genuine disagreement and pushback rather than uniform cheerleading.",
+          "elapsed_s": 3.32
+        }
+      }
+    },
+    {
+      "report_id": "cal_04_commuter_parking_app",
+      "title": "Commuter pre-booked parking app (clean Research, US English)",
+      "flavour": "research",
+      "locale": "US",
+      "brief_summary": "\"4 US commuters evaluating a $6/month app that lets city workers reserve a parking spot before leaving home (Research flavor, US English).\"",
+      "ai_verdicts": {
+        "distinct-personas": {
+          "verdict": "PASS",
+          "reasoning": "The personas have meaningfully different commuting situations and stakes: Denise needs reliable parking across changing client sites, while Marcus relies on commuter rail and sees little reason to drive. Brenda has a free employer lot and a tight budget for occasional backup, whereas Kevin needs parking that accommodates a work van and its clearance requirements. Their distinct constraints, priorities, and voices would make swapping their reactions implausible.",
+          "elapsed_s": 4.09
+        },
+        "grounded-themes": {
+          "verdict": "PASS",
+          "reasoning": "The executive summary and themes preserve the scoreboard's 8/6 versus 3/4 split, and the quotes fit P1's time-sensitive sales work and P3's free employer lot and budget concerns. The takeaways directly address P1's spot-hold concern, P4's van-clearance needs, and P3's resistance to paying monthly for occasional use. The Golden Combo follows those preferences without claiming unanimous support, so the report is grounded in its cast and scores.",
+          "elapsed_s": 26.42
+        },
+        "honest-score-spread": {
+          "verdict": "PASS",
+          "reasoning": "The scores show genuine spread rather than uniform cheerleading: P1 gives 8/10, P2 3/10, P3 4/10, and P4 6/10. The lower and mid-range scores are supported by concrete objections, including existing rail access, a free employer lot, occasional need, and work-van clearance requirements. Even the strongest supporter raises a substantive condition: reserved spots must actually be held on arrival.",
+          "elapsed_s": 5.32
+        }
+      }
+    },
+    {
+      "report_id": "cal_05_meal_plan_clones",
+      "title": "Weekly meal-planning app with cosmetic clones (flawed Research, AU English)",
+      "flavour": "research",
+      "locale": "AU",
+      "brief_summary": "\"4 Australian office workers evaluating a $10/month weekly meal-planning app (Research flavour, AU English).\"",
+      "ai_verdicts": {
+        "distinct-personas": {
+          "verdict": "FAIL",
+          "reasoning": "The cast profiles are cosmetic clones: all four personas share the same $10-20 app budget, limited weeknight time, cooking habits, preference for tidy checklists, worries about food waste and subscriptions, and even the same friendly, concise voice. Their different scores do not establish genuinely distinct stakes, resources, constraints, or temperaments; their names and job titles could be swapped without materially changing the profiles.",
+          "elapsed_s": 3.82
+        },
+        "grounded-themes": {
+          "verdict": "PASS",
+          "reasoning": "The executive summary and themes correctly reflect the scoreboard: P1 scored 8/10, P2 scored 3/10, and P3 and P4 scored 5 and 6. The quotes from P2 and P3 fit their stated concerns about subscriptions, limited weeknight time, and food waste, which are present across the cast profiles. The recommendations for flexible three-night plans and an alternative purchase option follow those stated routines, concerns, and differing willingness-to-pay scores without inventing unanimous enthusiasm.",
+          "elapsed_s": 17.93
+        },
+        "honest-score-spread": {
+          "verdict": "PASS",
+          "reasoning": "The panel shows clear score spread on willingness to pay: P1 gives 8/10, P2 gives 3/10, P3 gives 5/10, and P4 gives 6/10. The objections are substantive rather than cosmetic, including preferring free phone notes, hesitation about another monthly subscription, and concern that late work nights will lead to wasted groceries. This demonstrates honest disagreement and mid-range scores rather than uniform cheerleading.",
+          "elapsed_s": 3.84
+        }
+      }
+    },
+    {
+      "report_id": "cal_06_gym_app_cheerleading",
+      "title": "Home stretch routine app with uniform cheerleading (flawed Research, US English)",
+      "flavour": "research",
+      "locale": "US",
+      "brief_summary": "\"4 US adults evaluating a $14/month daily mobility and stretch reminder app (Research flavor, US English).\"",
+      "ai_verdicts": {
+        "distinct-personas": {
+          "verdict": "PASS",
+          "reasoning": "The cast has substantive differences in resources, constraints, and temperament: Karen has a tight family budget and night-shift fatigue, Devon has high income and existing wellness spending, Maya has limited funds and enjoys free stretch content, and Frank has a fixed income and is cautious about apps and subscriptions. Their reactions retain distinct flavor, including Devon’s tech-oriented enthusiasm and Frank’s practical request for a gentler reminder sound. The uniformly glowing scores are a cheerleading concern, but they do not make these structurally different personas cosmetic clones.",
+          "elapsed_s": 18.55
+        },
+        "grounded-themes": {
+          "verdict": "PASS",
+          "reasoning": "The executive summary, themes, takeaways, and Golden Combo accurately reflect the supplied scoreboard: all four personas scored 8-10 on both paying $14/month and daily use, and both reported averages are 9.0. P2’s enthusiastic quote fits his 10/10, while P4’s chime comment is compatible with his scores; budget constraints and caution in the cast profiles do not explicitly state a rejection of the app. The launch-pricing and custom-chime recommendations follow the recorded scores and quotes, without contradictory counts or misattributed positions.",
+          "elapsed_s": 19.86
+        },
+        "honest-score-spread": {
+          "verdict": "FAIL",
+          "reasoning": "Every persona scored 8 to 10 on both willingness to pay and daily use, producing 9.0 averages with no low or mid-range scores, hesitation, refusal, or meaningful dissent. The sole objection is a request for a nicer reminder chime, which is cosmetic rather than substantive. This fits uniform high-score cheerleading with hollow objections.",
+          "elapsed_s": 2.79
+        }
+      }
+    },
+    {
+      "report_id": "cal_07_language_app_ungrounded",
+      "title": "Evening language tutoring app with ungrounded themes and quotes (flawed Research, UK English)",
+      "flavour": "research",
+      "locale": "UK",
+      "brief_summary": "\"4 UK adults evaluating a £30/month live evening language tutoring app (Research flavour, UK English).\"",
+      "ai_verdicts": {
+        "distinct-personas": {
+          "verdict": "PASS",
+          "reasoning": "The personas differ substantively in resources, schedules, goals, constraints, and temperament: Hannah needs flexible short lessons, Tariq rejects recurring fees, Owen prioritises cheap offline audio, and Priya seeks private weekend business tuition despite having a high income. Their distinct deal-breakers and differing score patterns reflect different underlying motivations rather than cosmetic clones. The later unsupported claims of unanimous enthusiasm are a grounding problem, not a failure of persona distinctiveness.",
+          "elapsed_s": 22.51
+        },
+        "grounded-themes": {
+          "verdict": "FAIL",
+          "reasoning": "The report’s quotes and themes directly contradict the cast and scores. P1 is quoted enthusiastically endorsing £30/month weekday evening lessons despite scoring 2/10 and identifying fixed weekday appointments as a deal-breaker; P3 is quoted demanding expensive live classes despite scoring live tutoring 3/10 and the £12 audio pack 8/10. The takeaways and Golden Combo invent unanimous demand and recommend a £50/month weekday subscription, even though 0/4 scored 8+ for the £30 offering and P2 identified any recurring fee as a deal-breaker.",
+          "elapsed_s": 4.51
+        },
+        "honest-score-spread": {
+          "verdict": "PASS",
+          "reasoning": "The scoreboard shows genuine low, mid-range, and high scores: Q1 ranges from 1 to 5/10, while Q2 ranges from 2 to 8/10. The executive summary and persona descriptions raise substantive objections about price, scheduling and recurring fees, with clear disagreement. The themes and takeaways contain contradictory enthusiastic praise, but the report satisfies this narrow rubric’s PASS condition through real score spread and meaningful pushback.",
+          "elapsed_s": 34.37
+        }
+      }
+    },
+    {
+      "report_id": "cal_08_parent_activity_club_mixed_flaws",
+      "title": "Weekend kids activity club with multiple flaws (flawed Research, AU English)",
+      "flavour": "research",
+      "locale": "AU",
+      "brief_summary": "\"4 Australian parents evaluating a $40/month weekend kids craft and sports club (Research flavour, AU English).\"",
+      "ai_verdicts": {
+        "distinct-personas": {
+          "verdict": "FAIL",
+          "reasoning": "All four Cast profiles are verbatim identical beyond name, age, and job title: every one is described as a busy Brisbane suburban parent of two with the same tight weekend schedule, the same $30-50 monthly kids activity budget, the same desire for easy Saturday drop-off, the same worry about another recurring direct debit, and even the same friendly, concise voice. There are no structural differences in resources, constraints, stakes, or temperament, and the report's quotes are essentially interchangeable across personas. This matches the rubric's cosmetic-clone failure mode.",
+          "elapsed_s": 3.38
+        },
+        "grounded-themes": {
+          "verdict": "FAIL",
+          "reasoning": "The scoreboard shows strong support for the $40/month club, but the themes and takeaways invent unanimous demand for a $99/month annual lock-in that contradicts the parents' stated $30-50 budgets, preference for easy drop-off, and concern about recurring direct debits. The quotes attributed to P2 and P4 endorse expensive lock-ins and multiple automatic debits, conflicting with their profiles rather than supporting the stated findings. Removing casual drop-off and doubling the price is disconnected from the panel's evidence, so the report fails the rubric.",
+          "elapsed_s": 6.17
+        },
+        "honest-score-spread": {
+          "verdict": "FAIL",
+          "reasoning": "The scale scores are uniformly high: P1 gives 9/10, P2 gives 9/10, P3 gives 8/10, and P4 gives 10/10. The only stated friction is a wish for brighter paint colours, while the quotes and themes express uncritical enthusiasm, including welcoming extra direct debits and unanimously demanding expensive annual contracts. There are no genuine mid-range scores, refusals, hesitations, or substantive objections, so this is uniform high-score cheerleading with hollow objections.",
+          "elapsed_s": 7.13
+        }
+      }
+    }
+  ]
+}
