@@ -68,7 +68,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Generate observed persona reports using Claude Code.")
     parser.add_argument("--cases", default=str(DEFAULT_CASES), help="Path to briefs JSON file.")
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="Output directory for generated .md reports.")
-    parser.add_argument("--timeout", type=int, default=240, help="Per-brief timeout in seconds.")
+    parser.add_argument("--timeout", type=int, default=420, help="Per-brief timeout in seconds (default: 420).")
     args = parser.parse_args()
 
     cases_path = Path(args.cases)

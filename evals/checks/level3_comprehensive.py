@@ -225,12 +225,7 @@ def run_consistency(args: argparse.Namespace) -> int:
         print(f"No rubrics found in {args.rubrics_dir}.", file=sys.stderr)
         return 1
 
-    mimo_creds = l2._get_mimo_credentials()
-    hermes_bin = l2._find_hermes_bin()
-    if args.judge == "hermes" or (args.judge == "auto" and not (mimo_creds[0] and mimo_creds[1])):
-        backend_label = "hermes chat --oneshot -Q" if hermes_bin else "unavailable"
-    else:
-        backend_label = f"{args.model} via Xiaomi/MiMo API" if (mimo_creds[0] and mimo_creds[1]) else "unavailable"
+    resolved_provider, resolved_creds, backend_label = l2.resolve_judge_backend(args.judge, args.model)
 
     print(f"\nRunning Level 1 and Level 2 ({backend_label}) on {len(gen_jobs)} generated report slot(s)...")
 
@@ -265,7 +260,13 @@ def run_consistency(args: argparse.Namespace) -> int:
         with ThreadPoolExecutor(max_workers=max_j_workers) as ex:
             fmap = {
                 ex.submit(
-                    l2.judge_one, rub, parsed, args.judge, args.model, args.judge_timeout, mimo_creds, hermes_bin
+                    l2.judge_one_with_backend,
+                    rub,
+                    parsed,
+                    resolved_provider,
+                    resolved_creds,
+                    backend_label,
+                    args.judge_timeout,
                 ): (bid, r, rub_idx)
                 for bid, r, rub_idx, rub, parsed in l2_jobs
             }
@@ -488,12 +489,7 @@ def run_calibration_prep(args: argparse.Namespace) -> int:
         print(f"No rubrics found in {args.rubrics_dir}.", file=sys.stderr)
         return 1
 
-    mimo_creds = l2._get_mimo_credentials()
-    hermes_bin = l2._find_hermes_bin()
-    if args.judge == "hermes" or (args.judge == "auto" and not (mimo_creds[0] and mimo_creds[1])):
-        backend_label = "hermes chat --oneshot -Q" if hermes_bin else "unavailable"
-    else:
-        backend_label = f"{args.model} via Xiaomi/MiMo API" if (mimo_creds[0] and mimo_creds[1]) else "unavailable"
+    resolved_provider, resolved_creds, backend_label = l2.resolve_judge_backend(args.judge, args.model)
 
     print(f"LEVEL 3 CALIBRATION PREP ({len(cal_reports)} reports x {len(rubrics)} rubrics = {len(cal_reports) * len(rubrics)} AI judgements)")
     print("=" * 78)
@@ -509,7 +505,7 @@ def run_calibration_prep(args: argparse.Namespace) -> int:
     with ThreadPoolExecutor(max_workers=max_workers) as ex:
         fmap = {
             ex.submit(
-                l2.judge_one,
+                l2.judge_one_with_backend,
                 rub,
                 l2.ParsedReport(
                     path=Path(item["path"]),
@@ -519,11 +515,10 @@ def run_calibration_prep(args: argparse.Namespace) -> int:
                     locale=item["locale"],
                     expected_verdicts={},
                 ),
-                args.judge,
-                args.model,
+                resolved_provider,
+                resolved_creds,
+                backend_label,
                 args.judge_timeout,
-                mimo_creds,
-                hermes_bin,
             ): (r_idx, rub_idx)
             for r_idx, rub_idx, rub, item in jobs
         }
@@ -834,8 +829,17 @@ def main() -> int:
     parser.add_argument("--resume", action="store_true", help="Reuse existing files in repeat-dir if present.")
 
     parser.add_argument("--rubrics-dir", default=str(DEFAULT_RUBRICS_DIR), help="Directory containing Level 2 rubrics.")
-    parser.add_argument("--judge", choices=("auto", "mimo", "hermes"), default="auto", help="Level 2 judge backend.")
-    parser.add_argument("--model", default=l2.DEFAULT_MODEL, help="Model name for MiMo API judge.")
+    parser.add_argument(
+        "--judge",
+        choices=l2.JUDGE_CHOICES,
+        default="auto",
+        help="Level 2 judge backend: auto (first available), mimo, openai, deepseek, openrouter, anthropic, hermes, or claude.",
+    )
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="Optional model override for the chosen judge backend.",
+    )
     parser.add_argument("--judge-timeout", type=int, default=90, help="Per-judge-call timeout in seconds.")
     parser.add_argument("--judge-workers", type=int, default=4, help="Concurrent Level 2 judge calls.")
 

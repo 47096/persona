@@ -1,0 +1,45 @@
+name: AI Eval (Level 1)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  level1-checks:
+    name: Level 1 & Report Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Python scripts compile cleanly
+        run: |
+          python3 -m py_compile \
+            scripts/check_report.py \
+            evals/generate_traces.py \
+            evals/checks/level1_simple.py \
+            evals/checks/level2_judges.py \
+            evals/checks/level3_comprehensive.py
+
+      - name: Run built-in report linter on observed and repeatability reports
+        run: |
+          for f in evals/traces/observed/*.md evals/traces/repeatability/*.md; do
+            echo "Checking $f"
+            python3 scripts/check_report.py "$f"
+          done
+
+      - name: Run Level 1 checks on observed reports and sanity samples
+        run: python3 evals/checks/level1_simple.py
+
+      - name: Run Level 1 checks on all 9 Level 3 repeatability reports
+        run: python3 evals/checks/level1_simple.py evals/traces/repeatability/

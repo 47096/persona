@@ -133,6 +133,17 @@ Mon: drop the brief and questions into Claude Code → same day: scoreboard + qu
 
 Published market-size stats, legal proof, or replacing live customer interviews. Use it to sharpen questions and rank options — then talk to humans.
 
+## AI Eval & Quality Checks
+
+This repo includes a plain-English, three-level AI eval suite inside [`evals/`](evals/README.md) that tests `persona` for structure, arithmetic, distinct personas, honest score spread, grounding, repeatability, and judge agreement:
+
+- **Run Level 1 (free, no API key needed):**
+  ```bash
+  python3 evals/checks/level1_simple.py
+  ```
+- **Plain-English eval guide:** [`evals/README.md`](evals/README.md)
+- **Verified before-and-after results (Levels 1, 2, and 3):** [`evals/results/before_vs_after.md`](evals/results/before_vs_after.md)
+
 ## Feedback
 
 Ideas and issues → [GitHub Issues](https://github.com/47096/persona/issues).

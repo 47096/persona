@@ -65,7 +65,9 @@ This runs all 3 rubrics against 4 known example reports in `traces/level2_sample
 python3 evals/checks/level2_judges.py --save evals/results/level2_final_verify.md
 ```
 
-By default, Level 2 calls the configured MiMo API (`mimo-v2.6-pro`) and automatically falls back to `hermes chat --oneshot -Q` if needed. You can also choose a backend explicitly with `--judge mimo` or `--judge hermes`.
+By default, Level 2 automatically uses the first available judge backend on your machine (`--judge auto`): MiMo API (`XIAOMI_API_KEY` + `XIAOMI_BASE_URL`), OpenAI (`OPENAI_API_KEY`), DeepSeek (`DEEPSEEK_API_KEY`), OpenRouter (`OPENROUTER_API_KEY`), Anthropic (`ANTHROPIC_API_KEY`), Hermes CLI, or Claude Code CLI (`claude -p`). You can also pick one explicitly, such as `--judge claude`, `--judge openai`, `--judge deepseek`, `--judge openrouter`, `--judge anthropic`, `--judge mimo`, or `--judge hermes` (plus an optional `--model` override).
+
+API keys are read strictly from your local environment at runtime and are never printed, logged, or stored anywhere in this repository.
 
 ### What Level 2 checks (3 narrow plain-English rules)
 
@@ -79,7 +81,7 @@ By default, Level 2 calls the configured MiMo API (`mimo-v2.6-pro`) and automati
 
 Level 3 checks two deeper trust questions using `evals/checks/level3_comprehensive.py`:
 
-### Part 2: Multi-run consistency (`pass^3` and `pass@3`)
+### Part 1: Multi-run consistency (`pass^3` and `pass@3`)
 
 Runs every starter brief 3 times (9 fresh reports total, saved in `traces/repeatability/`) and checks every run against both Level 1 and Level 2:
 
@@ -91,7 +93,7 @@ python3 evals/checks/level3_comprehensive.py --consistency --repeats 3 --save ev
 - **`pass@3` (individual run pass rate):** How many of the 3 runs passed, and if any failed, which exact check or rubric caught it?
 - Add `--resume` if you want to keep already-generated files in `traces/repeatability/` and finish any remaining runs.
 
-### Part 1: Automated AI judge verification + optional human calibration
+### Part 2: Automated AI judge verification + optional human calibration
 
 1. **Prepare and run the 8-report calibration pack** (4 clean generic reports + 4 realistic flawed reports in `calibration/reports/`):
 
@@ -196,3 +198,5 @@ evals/
 1. **Level 1 (Verified Green):** Free, instant checks in plain Python for structure, scoreboard arithmetic, speaker IDs, single-flavour disclaimers, and regional spelling (`3 of 3` observed, `2 of 2` sanity).
 2. **Level 2 (Verified Green):** Three narrow plain-English AI rubric checks in `rubrics/` for distinct personas, honest score spread, and grounded themes (`3 of 3` observed / `9 of 9`, `12 of 12` sanity).
 3. **Level 3 (Verified Green):** Multi-run consistency testing (`3 of 3` briefs `pass^3`, `9 of 9` / `100.0%`) and cross-model AI judge verification (`DeepSeek vs MiMo`, `24 of 24` / `100.0%`) in `calibration/`.
+
+Automated CI (`.github/workflows/eval-level1.yml`) runs the Python compile check, `scripts/check_report.py`, and all Level 1 checks on every push and pull request with zero API keys required.

@@ -2,8 +2,17 @@
 """Level 2 (AI Rubric) judge runner for persona Markdown reports.
 
 Loads narrow plain-English rubrics from evals/rubrics/*.md, evaluates reports
-using an LLM judge (Xiaomi/MiMo OpenAI-compatible API by default, with Hermes CLI
-fallback), and prints a plain-English scorecard.
+using a portable LLM judge backend, and prints a plain-English scorecard.
+
+Supported judge backends (never prints, logs, or stores API keys):
+  - mimo       Xiaomi/MiMo OpenAI-compatible API (XIAOMI_API_KEY + XIAOMI_BASE_URL, or ~/.hermes/.env)
+  - openai     OpenAI API (OPENAI_API_KEY env var)
+  - deepseek   DeepSeek API (DEEPSEEK_API_KEY env var)
+  - openrouter OpenRouter API (OPENROUTER_API_KEY env var)
+  - anthropic  Anthropic API (ANTHROPIC_API_KEY env var)
+  - hermes     Local Hermes CLI (`hermes chat --oneshot -Q`)
+  - claude     Local Claude Code CLI (`claude -p`)
+  - auto       Picks the first available backend in the order above.
 
 Compatible with Python 3.9+ standard library only. Never prints or stores API keys.
 """
@@ -32,6 +41,19 @@ DEFAULT_OBSERVED_DIR = EVALS_DIR / "traces" / "observed"
 DEFAULT_SAMPLES_DIR = EVALS_DIR / "traces" / "level2_samples"
 DEFAULT_CASES_FILE = EVALS_DIR / "cases" / "starter_briefs.json"
 DEFAULT_MODEL = "mimo-v2.6-pro"
+JUDGE_CHOICES = ("auto", "mimo", "openai", "deepseek", "openrouter", "anthropic", "hermes", "claude")
+DEFAULT_JUDGE_MODELS: Dict[str, str] = {
+    "mimo": DEFAULT_MODEL,
+    "openai": "gpt-4o-mini",
+    "deepseek": "deepseek-chat",
+    "openrouter": "openai/gpt-4o-mini",
+    "anthropic": "claude-3-5-haiku-latest",
+}
+OPENAI_COMPAT_ENDPOINTS: Dict[str, str] = {
+    "openai": "https://api.openai.com/v1",
+    "deepseek": "https://api.deepseek.com/v1",
+    "openrouter": "https://openrouter.ai/api/v1",
+}
 
 EN_DASH = "\u2013"
 EM_DASH = "\u2014"
@@ -107,6 +129,11 @@ def _get_mimo_credentials() -> Tuple[Optional[str], Optional[str]]:
     return None, None
 
 
+def _get_env_key(env_name: str) -> Optional[str]:
+    val = os.environ.get(env_name, "").strip()
+    return val if val else None
+
+
 def _find_hermes_bin() -> Optional[str]:
     found = shutil.which("hermes")
     if found:
@@ -115,6 +142,88 @@ def _find_hermes_bin() -> Optional[str]:
     if candidate.exists():
         return str(candidate)
     return None
+
+
+def _find_claude_bin() -> Optional[str]:
+    found = shutil.which("claude")
+    if found:
+        return found
+    for candidate in (Path.home() / ".local" / "bin" / "claude", Path("/opt/homebrew/bin/claude")):
+        if candidate.exists():
+            return str(candidate)
+    return None
+
+
+def _redact_secrets(text: str) -> str:
+    """Defensively strip any bearer token or API key pattern from error strings."""
+    redacted = re.sub(r"(?i)(bearer\s+)[A-Za-z0-9._\-]+", r"\1[REDACTED]", text)
+    redacted = re.sub(r"\b(?:sk-|xai-|gsk_|pplx-)[A-Za-z0-9._\-]{8,}\b", "[REDACTED]", redacted)
+    return redacted
+
+
+def resolve_judge_backend(
+    judge_mode: str,
+    requested_model: Optional[str] = None,
+) -> Tuple[str, Dict[str, str], str]:
+    """Resolve judge provider, in-memory runtime credentials, and display label.
+
+    Never prints, logs, or returns secret values inside display_label.
+    """
+    mimo_key, mimo_url = _get_mimo_credentials()
+    hermes_bin = _find_hermes_bin()
+    claude_bin = _find_claude_bin()
+
+    available_order = ("mimo", "openai", "deepseek", "openrouter", "anthropic", "hermes", "claude")
+    to_try = available_order if judge_mode == "auto" else (judge_mode,)
+
+    for provider in to_try:
+        if provider == "mimo" and mimo_key and mimo_url:
+            model = requested_model or DEFAULT_JUDGE_MODELS["mimo"]
+            return "mimo", {"api_key": mimo_key, "base_url": mimo_url, "model": model}, f"{model} via Xiaomi/MiMo API"
+        if provider == "openai":
+            key = _get_env_key("OPENAI_API_KEY")
+            if key:
+                base = (os.environ.get("OPENAI_BASE_URL", "").strip() or OPENAI_COMPAT_ENDPOINTS["openai"]).rstrip("/")
+                model = requested_model or DEFAULT_JUDGE_MODELS["openai"]
+                return "openai", {"api_key": key, "base_url": base, "model": model}, f"{model} via OpenAI-compatible API"
+        if provider == "deepseek":
+            key = _get_env_key("DEEPSEEK_API_KEY")
+            if key:
+                base = (os.environ.get("DEEPSEEK_BASE_URL", "").strip() or OPENAI_COMPAT_ENDPOINTS["deepseek"]).rstrip("/")
+                model = requested_model or DEFAULT_JUDGE_MODELS["deepseek"]
+                return "deepseek", {"api_key": key, "base_url": base, "model": model}, f"{model} via DeepSeek API"
+        if provider == "openrouter":
+            key = _get_env_key("OPENROUTER_API_KEY")
+            if key:
+                model = requested_model or DEFAULT_JUDGE_MODELS["openrouter"]
+                return "openrouter", {"api_key": key, "base_url": OPENAI_COMPAT_ENDPOINTS["openrouter"], "model": model}, f"{model} via OpenRouter API"
+        if provider == "anthropic":
+            key = _get_env_key("ANTHROPIC_API_KEY")
+            if key:
+                base = (os.environ.get("ANTHROPIC_BASE_URL", "").strip() or "https://api.anthropic.com").rstrip("/")
+                model = requested_model or DEFAULT_JUDGE_MODELS["anthropic"]
+                return "anthropic", {"api_key": key, "base_url": base, "model": model}, f"{model} via Anthropic API"
+        if provider == "hermes" and hermes_bin:
+            return "hermes", {"bin": hermes_bin}, "hermes chat --oneshot -Q"
+        if provider == "claude" and claude_bin:
+            return "claude", {"bin": claude_bin}, "claude -p (Claude Code CLI)"
+
+    if judge_mode == "auto":
+        return (
+            "unavailable",
+            {},
+            "unavailable (set OPENAI_API_KEY, ANTHROPIC_API_KEY, DEEPSEEK_API_KEY, OPENROUTER_API_KEY, or XIAOMI_API_KEY + XIAOMI_BASE_URL, or install hermes/claude CLI)",
+        )
+    missing_hints = {
+        "mimo": "XIAOMI_API_KEY and XIAOMI_BASE_URL not set",
+        "openai": "OPENAI_API_KEY not set",
+        "deepseek": "DEEPSEEK_API_KEY not set",
+        "openrouter": "OPENROUTER_API_KEY not set",
+        "anthropic": "ANTHROPIC_API_KEY not set",
+        "hermes": "hermes CLI not found on PATH",
+        "claude": "claude CLI not found on PATH",
+    }
+    return "unavailable", {}, f"unavailable ({missing_hints.get(judge_mode, 'unknown judge backend')})"
 
 
 def _parse_frontmatter(text: str) -> Tuple[Dict[str, str], str]:
@@ -253,23 +362,27 @@ def _extract_json_object(raw: str) -> Dict[str, Any]:
     return {"reasoning": reasoning, "verdict": verdict}
 
 
-def _call_mimo_api(
+def _call_openai_compat_api(
     api_key: str,
     base_url: str,
     model: str,
     system_prompt: str,
     user_prompt: str,
     timeout: int,
+    include_seed: bool = False,
+    provider_label: str = "OpenAI-compatible",
 ) -> str:
-    payload = json.dumps({
+    body: Dict[str, Any] = {
         "model": model,
         "temperature": 0.0,
-        "seed": 42,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-    }).encode("utf-8")
+    }
+    if include_seed:
+        body["seed"] = 42
+    payload = json.dumps(body).encode("utf-8")
     req = urllib.request.Request(
         f"{base_url}/chat/completions",
         data=payload,
@@ -283,11 +396,66 @@ def _call_mimo_api(
         data = json.loads(resp.read().decode("utf-8"))
     choices = data.get("choices") or []
     if not choices:
-        raise RuntimeError("MiMo API returned no choices.")
+        raise RuntimeError(f"{provider_label} API returned no choices.")
     content = choices[0].get("message", {}).get("content", "")
     if not isinstance(content, str) or not content.strip():
-        raise RuntimeError("MiMo API returned empty message content.")
+        raise RuntimeError(f"{provider_label} API returned empty message content.")
     return content
+
+
+def _call_mimo_api(
+    api_key: str,
+    base_url: str,
+    model: str,
+    system_prompt: str,
+    user_prompt: str,
+    timeout: int,
+) -> str:
+    return _call_openai_compat_api(
+        api_key=api_key,
+        base_url=base_url,
+        model=model,
+        system_prompt=system_prompt,
+        user_prompt=user_prompt,
+        timeout=timeout,
+        include_seed=True,
+        provider_label="MiMo",
+    )
+
+
+def _call_anthropic_api(
+    api_key: str,
+    base_url: str,
+    model: str,
+    system_prompt: str,
+    user_prompt: str,
+    timeout: int,
+) -> str:
+    payload = json.dumps({
+        "model": model,
+        "max_tokens": 512,
+        "temperature": 0.0,
+        "system": system_prompt,
+        "messages": [{"role": "user", "content": user_prompt}],
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        f"{base_url}/v1/messages",
+        data=payload,
+        headers={
+            "x-api-key": api_key,
+            "anthropic-version": "2023-06-01",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    blocks = data.get("content") or []
+    texts = [b.get("text", "") for b in blocks if isinstance(b, dict) and b.get("type") == "text"]
+    combined = "\n".join(t for t in texts if t.strip()).strip()
+    if not combined:
+        raise RuntimeError("Anthropic API returned empty message content.")
+    return combined
 
 
 def _call_hermes_cli(hermes_bin: str, full_prompt: str, timeout: int) -> str:
@@ -306,67 +474,75 @@ def _call_hermes_cli(hermes_bin: str, full_prompt: str, timeout: int) -> str:
     return out
 
 
-def judge_one(
+def _call_claude_cli(claude_bin: str, full_prompt: str, timeout: int) -> str:
+    res = subprocess.run(
+        [claude_bin, "-p", "--tools", "", "--max-turns", "1", full_prompt],
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+    )
+    if res.returncode != 0:
+        err = (res.stderr.strip() or res.stdout.strip() or f"exit code {res.returncode}")[:300]
+        raise RuntimeError(f"Claude Code CLI judge failed: {err}")
+    out = res.stdout.strip()
+    if not out:
+        raise RuntimeError("Claude Code CLI judge returned empty output.")
+    return out
+
+
+def judge_one_with_backend(
     rubric: Rubric,
     report: ParsedReport,
-    judge_mode: str,
-    model: str,
+    resolved_provider: str,
+    creds: Dict[str, str],
+    unavailable_label: str,
     timeout: int,
-    mimo_creds: Tuple[Optional[str], Optional[str]],
-    hermes_bin: Optional[str],
 ) -> JudgeOutcome:
     system_prompt, user_prompt = _build_judge_prompt(rubric, report)
     t0 = time.time()
-    api_key, base_url = mimo_creds
     expected = report.expected_verdicts.get(rubric.rubric_id)
-
-    use_mimo = False
-    use_hermes = False
-    if judge_mode == "mimo":
-        if not api_key or not base_url:
-            return JudgeOutcome(
-                rubric.rubric_id,
-                rubric.title,
-                "ERROR",
-                "MiMo judge requested, but XIAOMI_API_KEY / XIAOMI_BASE_URL were not found.",
-                0.0,
-                expected,
-            )
-        use_mimo = True
-    elif judge_mode == "hermes":
-        if not hermes_bin:
-            return JudgeOutcome(
-                rubric.rubric_id,
-                rubric.title,
-                "ERROR",
-                "Hermes judge requested, but 'hermes' executable was not found on PATH.",
-                0.0,
-                expected,
-            )
-        use_hermes = True
-    else:  # auto
-        if api_key and base_url:
-            use_mimo = True
-        elif hermes_bin:
-            use_hermes = True
-        else:
-            return JudgeOutcome(
-                rubric.rubric_id,
-                rubric.title,
-                "ERROR",
-                "No judge backend available (neither XIAOMI_API_KEY/XIAOMI_BASE_URL nor hermes CLI found).",
-                0.0,
-                expected,
-            )
+    if resolved_provider == "unavailable":
+        return JudgeOutcome(
+            rubric.rubric_id,
+            rubric.title,
+            "ERROR",
+            f"No judge backend available: {unavailable_label}.",
+            0.0,
+            expected,
+        )
 
     last_err = ""
     for attempt in range(2):
         try:
-            if use_mimo:
-                raw = _call_mimo_api(api_key or "", base_url or "", model, system_prompt, user_prompt, timeout)
-            else:
+            if resolved_provider in ("mimo", "openai", "deepseek", "openrouter"):
+                raw = _call_openai_compat_api(
+                    api_key=creds["api_key"],
+                    base_url=creds["base_url"],
+                    model=creds["model"],
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    timeout=timeout,
+                    include_seed=(resolved_provider == "mimo"),
+                    provider_label=resolved_provider,
+                )
+            elif resolved_provider == "anthropic":
+                raw = _call_anthropic_api(
+                    api_key=creds["api_key"],
+                    base_url=creds["base_url"],
+                    model=creds["model"],
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    timeout=timeout,
+                )
+            elif resolved_provider == "hermes":
                 full_prompt = f"{system_prompt}\n\n{user_prompt}"
-                raw = _call_hermes_cli(hermes_bin or "hermes", full_prompt, timeout)
+                raw = _call_hermes_cli(creds["bin"], full_prompt, timeout)
+            elif resolved_provider == "claude":
+                full_prompt = f"{system_prompt}\n\n{user_prompt}"
+                raw = _call_claude_cli(creds["bin"], full_prompt, timeout)
+            else:
+                raise RuntimeError(f"Unsupported judge provider: {resolved_provider}")
+
             parsed = _extract_json_object(raw)
             elapsed = round(time.time() - t0, 2)
             return JudgeOutcome(
@@ -381,11 +557,11 @@ def judge_one(
             last_err = f"HTTP {exc.code} from judge API"
             try:
                 body_snip = exc.read().decode("utf-8", "replace")[:160]
-                last_err = f"{last_err}: {body_snip}"
+                last_err = _redact_secrets(f"{last_err}: {body_snip}")
             except Exception:
                 pass
         except Exception as exc:
-            last_err = f"{type(exc).__name__}: {str(exc)[:220]}"
+            last_err = _redact_secrets(f"{type(exc).__name__}: {str(exc)[:220]}")
         if attempt == 0:
             time.sleep(0.5)
 
@@ -398,6 +574,20 @@ def judge_one(
         elapsed_s=elapsed,
         expected_verdict=expected,
     )
+
+
+def judge_one(
+    rubric: Rubric,
+    report: ParsedReport,
+    judge_mode: str,
+    model: Optional[str],
+    timeout: int,
+    mimo_creds: Tuple[Optional[str], Optional[str]],
+    hermes_bin: Optional[str],
+) -> JudgeOutcome:
+    """Backward-compatible wrapper resolving any supported judge backend."""
+    resolved_provider, creds, label = resolve_judge_backend(judge_mode, model)
+    return judge_one_with_backend(rubric, report, resolved_provider, creds, label, timeout)
 
 
 def _clean_text(text: str) -> str:
@@ -575,14 +765,14 @@ def main() -> int:
     )
     parser.add_argument(
         "--judge",
-        choices=("auto", "mimo", "hermes"),
+        choices=JUDGE_CHOICES,
         default="auto",
-        help="Judge backend: auto (MiMo API with Hermes fallback), mimo, or hermes.",
+        help="Judge backend: auto (first available), mimo, openai, deepseek, openrouter, anthropic, hermes, or claude.",
     )
     parser.add_argument(
         "--model",
-        default=DEFAULT_MODEL,
-        help=f"Model name for MiMo API judge (default: {DEFAULT_MODEL}).",
+        default=None,
+        help=f"Optional model override for the chosen judge backend (defaults: {', '.join(f'{k}={v}' for k, v in DEFAULT_JUDGE_MODELS.items())}).",
     )
     parser.add_argument(
         "--timeout",
@@ -618,12 +808,7 @@ def main() -> int:
         print("No Markdown reports found to evaluate.", file=sys.stderr)
         return 1
 
-    mimo_creds = _get_mimo_credentials()
-    hermes_bin = _find_hermes_bin()
-    if args.judge == "hermes" or (args.judge == "auto" and not (mimo_creds[0] and mimo_creds[1])):
-        backend_label = "hermes chat --oneshot -Q" if hermes_bin else "unavailable"
-    else:
-        backend_label = f"{args.model} via Xiaomi/MiMo API" if (mimo_creds[0] and mimo_creds[1]) else "unavailable"
+    resolved_provider, resolved_creds, backend_label = resolve_judge_backend(args.judge, args.model)
 
     base_dir = EVALS_DIR.parent
     jobs: List[Tuple[int, int, Rubric, ParsedReport]] = []
@@ -635,7 +820,15 @@ def main() -> int:
     max_workers = max(1, min(args.workers, len(jobs)))
     with ThreadPoolExecutor(max_workers=max_workers) as ex:
         future_map = {
-            ex.submit(judge_one, rub, rep, args.judge, args.model, args.timeout, mimo_creds, hermes_bin): (r_idx, rub_idx)
+            ex.submit(
+                judge_one_with_backend,
+                rub,
+                rep,
+                resolved_provider,
+                resolved_creds,
+                backend_label,
+                args.timeout,
+            ): (r_idx, rub_idx)
             for r_idx, rub_idx, rub, rep in jobs
         }
         for fut, key in future_map.items():
